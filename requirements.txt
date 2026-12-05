@@ -1,4 +1,23 @@
-# 第 2 题（红外弱小目标）传统方法所需依赖
-# 已装（D:\sdxx\anaconda3）：opencv 5.0.0, numpy 2.3.5
+# 第 2 题（红外弱小目标）运行依赖
+# 传统方法 GUI / 评测脚本只需 opencv-python + numpy；
+# BasicIRSTD 深度对比（RDIAN）另需 torch / torchvision / scikit-image / tqdm。
+
+# --- 基础：传统方法 GUI（gui.py）与评测脚本 ---
 opencv-python>=4.8
 numpy>=1.24
+pillow>=10.0
+
+# --- 深度模型：BasicIRSTD（gui.py / inference.py）---
+# PyPI 默认装的是 CPU 版；本机实测 2.7.1+cu126，GPU 版用：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+torch>=2.4
+torchvision>=0.19
+scikit-image>=0.22
+tqdm>=4.66
+
+# --- 出图与文档脚本（scripts/、docs/）---
+matplotlib>=3.8
+pandas>=2.0
+imageio-ffmpeg>=0.4.9
+python-docx>=1.1
+python-pptx>=0.6.23

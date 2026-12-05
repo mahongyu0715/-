@@ -46,8 +46,10 @@ ir_small_target/
 ## 环境
 
 - Python 3.13（`D:\sdxx\anaconda3\python.exe`）
-- OpenCV 5.0、numpy 2.3、imageio-ffmpeg（视频编码）
-- 纯传统方法，不需要 PyTorch
+- 传统方法：OpenCV 5.0、numpy 2.3、imageio-ffmpeg（视频编码）
+- 深度对比（`BasicIRSTD/`）：PyTorch 2.7.1+cu126、torchvision 0.22.1、scikit-image、tqdm
+- 一键安装：`pip install -r requirements.txt`；GPU 版 torch 用
+  `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126`
 
 ## 数据集
 
