@@ -5,7 +5,7 @@
 600 帧预计 20 秒左右（原实现要 10 分钟以上）。
 
 用法：
-    python scripts/adaptive_test.py --frames 600
+    python scripts/_archive/adaptive_test.py --frames 600
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from improved import local_normalize, mpcm_response, top_hat_response  # noqa: E402

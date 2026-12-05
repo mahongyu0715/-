@@ -1,4 +1,4 @@
-"""用 BasicIRSTD 预测掩码合成检测视频（红框=检测，绿色=GT）。
+r"""用 BasicIRSTD 预测掩码合成检测视频（红框=检测，绿色=GT）。
 
 用法：
     python scripts/make_basicirstd_video.py --pred-dir "...\results\IRDST-real\RDIAN"

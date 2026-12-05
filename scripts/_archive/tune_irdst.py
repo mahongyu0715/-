@@ -1,7 +1,7 @@
 """在 IRDST_real 测试集上扫描 Top-hat / MPCM 的关键参数。
 
 用法：
-    python scripts/tune_irdst.py --frames 120
+    python scripts/_archive/tune_irdst.py --frames 120
 输出：每组 (se_size, k) 的目标级 Pd 与像素级 Fa，用于选基线参数。
 """
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from algorithms import adaptive_threshold, mpcm_saliency, top_hat_response  # noqa: E402

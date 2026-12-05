@@ -1,4 +1,4 @@
-"""用统一口径评估 BasicIRSTD 保存的预测掩码（默认 RDIAN / IRDST test）。
+r"""用统一口径评估 BasicIRSTD 保存的预测掩码（默认 RDIAN / IRDST test）。
 
 预测掩码由 BasicIRSTD 的 test.py 保存为 results/<dataset>/<model>/test_<stem>.png
 （IRDST 的帧名带 "test/" 前缀，保存时已替换为 "test_"）。

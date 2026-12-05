@@ -28,19 +28,33 @@ ir_small_target/
 │  ├─ ablation.py          # 消融实验
 │  ├─ course_points_demo.py # 课程知识点演示图
 │  ├─ run_basicirstd.py  # 四数据集基线评测
-│  ├─ make_report_figures.py # 报告插图生成
+│  ├─ eval_basicirstd_masks.py / make_basicirstd_video.py  # 深度预测统一评估 / 深度检测视频
+│  ├─ fusion_experiment.py # TRV 免训练复核实验
+│  ├─ make_deep_figures.py # 训练曲线/工作点/融合图
+│  ├─ make_report_figures.py / make_ppt_assets.py / make_roc.py
 │  ├─ inspect_dataset.py
 │  └─ _archive/          # 参数扫描等实验脚本（tune_v2、ablation_scan 等）
-├─ gui.py             # 演示 GUI（简化版，固定推荐配置）
+├─ gui.py             # 传统方法 GUI（3 种方法，固定推荐配置）
+├─ BasicIRSTD/        # 深度对比分支（RDIAN，TGRS 2023）
+│  ├─ gui.py          # ★ 4 方法统一 GUI（RDIAN / 改进 V2 / MPCM / Top-hat）
+│  ├─ inference.py / test.py / train.py / net.py / model/
+│  ├─ datasets/       # 4 个数据集
+│  ├─ log/            # 训练权重（RDIAN_40.pth.tar）
+│  └─ results/        # 深度模型预测掩码
+├─ demo_synthetic.py  # 不依赖数据集的自检脚本
 ├─ docs/
 │  ├─ 文献调研.md
 │  ├─ 报告大纲.md
 │  ├─ PPT大纲.md
 │  ├─ 改进说明.md        # 相对传统方法的改动/动机/消融
 │  ├─ 课程设计报告_红外弱小目标检测.docx  # 完整报告
-│  └─ 课程设计项目使用说明.docx
-├─ data/              # IRDST_real、IRSTD-1K、NUAA-SIRST、NUDT-SIRST
-└─ results/           # 指标 CSV、视频、演示图
+│  ├─ 课程设计答辩_红外弱小目标检测.pptx  # 25 页答辩 PPT
+│  ├─ 答辩讲稿与现场演示手册.docx
+│  ├─ 课程设计项目使用说明.docx
+│  └─ make_report_docx.py / make_ppt.py / make_speech_docx.py / make_usage_docx.py
+├─ requirements.txt   # 传统方法 + 深度对比 + 出图脚本依赖
+├─ data/              # IRDST_real、IRSTD-1K、NUAA-SIRST、NUDT-SIRST（不入库）
+└─ results/           # 指标 CSV、视频、演示图（不入库）
 ```
 
 ## 环境
@@ -61,8 +75,11 @@ ir_small_target/
 ```powershell
 $py = 'D:\sdxx\anaconda3\python.exe'
 
-# 演示 GUI
+# 演示 GUI（传统 3 方法）
 & $py gui.py
+
+# 演示 GUI（4 方法统一界面：RDIAN + 改进 V2 / MPCM / Top-hat，答辩用）
+cd BasicIRSTD; & $py gui.py
 
 # 基线 vs 改进（600 帧快速对比）
 & $py scripts\eval_improved.py --frames 600
@@ -216,17 +233,21 @@ python scripts\make_3000_video.py --frames 3000 --display-topk 5   # 旧版展�
 
 ## 报告材料
 
+- `docs/课程设计报告_红外弱小目标检测.docx`：完整报告（含深度对比与 TRV 章节）；
+- `docs/课程设计答辩_红外弱小目标检测.pptx`：25 页图文答辩 PPT（由 `docs/make_ppt.py` 生成）；
+- `docs/答辩讲稿与现场演示手册.docx`：逐页讲稿 + 演示脚本 + 应急预案（由 `docs/make_speech_docx.py` 生成）；
+- `docs/课程设计项目使用说明.docx`：VS Code 使用、运行步骤、常见问题（由 `docs/make_usage_docx.py` 生成）；
 - `docs/文献调研.md`：传统/深度方法、数据集、指标、参考文献；
 - `docs/报告大纲.md`：报告结构、结果表、消融、分工模板；
 - `docs/PPT大纲.md`：7 分钟汇报节奏、答辩预案；
-- `docs/课程设计答辩_红外弱小目标检测.pptx`：25 页图文答辩 PPT（由 `docs/make_ppt.py` 生成）；
-- `results/report_figures_deep/`：训练曲线、方法对比、工作点曲线、Pd–F1 权衡图；
-- `docs/课程设计项目使用说明.docx`：VS Code 使用、运行步骤、常见问题。
+- `results/report_figures_deep/`：训练曲线、方法对比、工作点曲线、Pd–F1 权衡图。
 
 ## 交付说明
 
-- **代码**：`src/`（算法）+ `scripts/`（评测/视频/消融/知识点）+ `gui.py`（演示）；
-- **文档**：`docs/课程设计报告_红外弱小目标检测.docx`（完整报告）、`docs/课程设计项目使用说明.docx`、
+- **代码**：`src/`（算法）+ `scripts/`（评测/视频/消融/知识点）+ `gui.py`（传统 GUI）
+  + `BasicIRSTD/`（深度对比：RDIAN 推理、4 方法统一 GUI、训练/测试脚本）；
+- **文档**：`docs/课程设计报告_红外弱小目标检测.docx`（完整报告）、`docs/课程设计答辩_红外弱小目标检测.pptx`、
+  `docs/答辩讲稿与现场演示手册.docx`、`docs/课程设计项目使用说明.docx`、
   `docs/文献调研.md`、`docs/报告大纲.md`、`docs/PPT大纲.md`、`docs/改进说明.md`；
 - **结果**：`results/improved_full/`（最终指标 + 3000 帧视频）、`results/ablation/`（消融）、
   `results/course_points/`（6 张知识点图）、`results/IRDST_real_test` 等（基线指标）；

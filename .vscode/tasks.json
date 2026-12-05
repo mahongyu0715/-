@@ -1,0 +1,257 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. 合成数据自检（demo）",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "demo_synthetic.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "2. 跑 IRSTD-1K 测试集基线",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\run_basicirstd.py",
+        "--dataset-dir",
+        "data\\IRSTD-1K",
+        "--split",
+        "test",
+        "--out",
+        "results"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "3. 跑 NUAA-SIRST 测试集基线",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\run_basicirstd.py",
+        "--dataset-dir",
+        "data\\NUAA-SIRST",
+        "--split",
+        "test",
+        "--out",
+        "results"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "4. 跑 NUDT-SIRST 测试集基线",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\run_basicirstd.py",
+        "--dataset-dir",
+        "data\\NUDT-SIRST",
+        "--split",
+        "test",
+        "--out",
+        "results"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "5. 跑 IRDST 基线（test 全量）",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\run_basicirstd.py",
+        "--dataset-dir",
+        "data\\IRDST_real",
+        "--split",
+        "test",
+        "--out",
+        "results",
+        "--video-max",
+        "400"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "6. 改进算法 600 帧对比",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\eval_improved.py",
+        "--frames",
+        "600"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "7. 改进算法参数扫描",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\_archive\\tune_v2.py",
+        "--frames",
+        "100"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "8. 检查数据集目录结构",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\inspect_dataset.py",
+        "--data",
+        "data\\IRDST_real"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "9. 改进算法全量指标（多进程）",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\\\eval_full_mp.py",
+        "--workers",
+        "8",
+        "--k",
+        "3.0",
+        "--topk",
+        "50",
+        "--alpha",
+        "0.6"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "10. 消融实验（600 帧）",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\ablation.py",
+        "--frames",
+        "600"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "11. 生成 3000 帧检测视频",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\\\make_3000_video.py",
+        "--frames",
+        "3000",
+        "--k",
+        "3.0",
+        "--topk",
+        "50",
+        "--alpha",
+        "0.6"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "12. 打开演示 GUI",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "gui.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "13. 课程知识点演示图",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\course_points_demo.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "14. ROC 阈值扫描（600 帧）",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\make_roc.py",
+        "--frames",
+        "600",
+        "--workers",
+        "8"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "15. 基线多进程评估（全量）",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "scripts\\eval_baseline_mp.py",
+        "--workers",
+        "8"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "16. 统一 GUI（4 方法，答辩用）",
+      "type": "shell",
+      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "args": [
+        "gui.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\BasicIRSTD"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

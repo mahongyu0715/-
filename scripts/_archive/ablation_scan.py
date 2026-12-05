@@ -1,7 +1,7 @@
 """消融参数扫描：让各变体在相近虚警水平下比较。
 
 用法：
-    python scripts/ablation_scan.py --frames 300
+    python scripts/_archive/ablation_scan.py --frames 300
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from improved import (  # noqa: E402

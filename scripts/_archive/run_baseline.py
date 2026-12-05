@@ -2,7 +2,7 @@
 
 用法：
     # 先在真实数据上跑一遍（自动适配图/掩码/标注）
-    python scripts/run_baseline.py --data data/IRDST --out results/IRDST
+    python scripts/_archive/run_baseline.py --data data/IRDST --out results/IRDST
 
 标注支持：
 1. 每帧同名的掩码图（png/bmp，与原图同尺寸，非零像素为真值），
@@ -20,7 +20,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from algorithms import detect_mpcm, detect_top_hat  # noqa: E402

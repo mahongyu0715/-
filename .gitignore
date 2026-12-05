@@ -20,6 +20,8 @@ BasicIRSTD/results_rdian15/
 *.zip
 
 # 缓存与系统文件
-.vscode/
+.vscode/*
+!**/.vscode/tasks.json
+!**/.vscode/settings.json
 .DS_Store
 Thumbs.db

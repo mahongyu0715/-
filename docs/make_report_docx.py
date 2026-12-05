@@ -795,7 +795,8 @@ def build():
     # ===== 附录 B 复现 =====
     heading(doc, "附录 B  复现方式", 1)
     para(doc, "在项目根目录（ir_small_target）下执行以下命令，也可在 VS Code 中通过任务运行。"
-              "环境依赖：Windows 11、Python 3.13、OpenCV 5.0、numpy 2.3，纯 CPU，无需 GPU。")
+              "环境依赖：Windows 11、Python 3.13、OpenCV 5.0、numpy 2.3（传统方法纯 CPU 即可）；"
+              "深度学习对比另需 PyTorch 2.7 + CUDA（4GB 显存），命令需在 BasicIRSTD 子目录中执行。")
     cmds = [
         ("基线对比（600 帧快速验证）", "python scripts\\eval_improved.py --frames 600"),
         ("全量指标（8,130 帧）", "python scripts\\eval_full_mp.py --workers 8 --k 3.0 --topk 50 --alpha 0.6"),
@@ -805,8 +806,10 @@ def build():
         ("基线多进程评估（8,130 帧）", "python scripts\\eval_baseline_mp.py --workers 8"),
         ("ROC 阈值扫描（600 帧）", "python scripts\\make_roc.py --frames 600 --workers 8"),
         ("TRV 复核实验（8,130 帧）", "python scripts\\fusion_experiment.py --workers 8 --out results\\fusion"),
-        ("深度对比（需 GPU）", "python train.py --model_names RDIAN --dataset_names IRDST-real --batchSize 16 --nEpochs 40 --optimizer_name Adagrad --lr 0.005"),
-        ("演示 GUI", "python gui.py"),
+        ("深度模型训练（需 GPU）", "cd BasicIRSTD; python train.py --model_names RDIAN --dataset_names IRDST-real --batchSize 16 --nEpochs 40 --optimizer_name Adagrad --lr 0.005"),
+        ("深度模型测试（需 GPU）", "cd BasicIRSTD; python test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar"),
+        ("演示 GUI（传统 3 方法）", "python gui.py"),
+        ("演示 GUI（4 方法统一界面，答辩用）", "cd BasicIRSTD; python gui.py"),
     ]
     for name, cmd in cmds:
         p = doc.add_paragraph()
@@ -822,8 +825,9 @@ def build():
     # ===== 附录 C 核心代码 =====
     heading(doc, "附录 C  核心代码", 1)
     para(doc,
-         "以下给出核心算法的 Python 实现（OpenCV/numpy）。完整项目代码见项目根目录下的 src/、scripts/ "
-         "与 gui.py（含数据读取、评估脚本、GUI 与视频生成脚本）。")
+         "以下给出核心算法的 Python 实现（OpenCV/numpy）。完整项目代码见项目根目录下的 src/、scripts/、"
+         "gui.py（传统方法 GUI），以及 BasicIRSTD/（深度对比分支：RDIAN 推理、4 方法统一 GUI、"
+         "训练与测试脚本）。")
     code_files = [
         ("C.1 src/improved.py（改进算法核心）", ROOT / "src" / "improved.py"),
         ("C.2 src/algorithms.py（基线方法）", ROOT / "src" / "algorithms.py"),

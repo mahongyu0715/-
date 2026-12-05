@@ -1,8 +1,8 @@
 """全量 IRDST test 上跑改进算法：流式输出指标 CSV + 前 N 帧检测视频。
 
 用法：
-    python scripts/run_improved_full.py
-    python scripts/run_improved_full.py --frames 2000 --video-frames 1000   # 快速验证
+    python scripts/_archive/run_improved_full.py
+    python scripts/_archive/run_improved_full.py --frames 2000 --video-frames 1000   # 快速验证
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from improved import detect_improved  # noqa: E402

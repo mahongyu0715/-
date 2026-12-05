@@ -215,10 +215,10 @@ CMD_ROWS = [
     ['消融实验', 'python scripts\\ablation.py --frames 600'],
     ['3000 帧视频（K=3）', 'python scripts\\make_3000_video.py --frames 3000 --display-topk 3'],
     ['TRV 复核实验', 'python scripts\\fusion_experiment.py --workers 8 --out results\\fusion'],
-    ['传统 GUI 演示', 'python gui.py（已合并到 BasicIRSTD，含 4 种方法）'],
-    ['深度 GUI 演示', 'python gui.py --model RDIAN --dataset IRDST-real'],
-    ['传统方法 K=1', 'python gui.py --model "改进 V2（传统）" --k 1'],
-    ['深度全量测试', 'python test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar'],
+    ['传统 GUI（3 种方法）', 'python gui.py'],
+    ['统一 GUI（4 种方法，答辩用）', 'cd BasicIRSTD; python gui.py'],
+    ['工作点演示 K=1', 'cd BasicIRSTD; python gui.py --model "改进 V2（传统）" --k 1'],
+    ['深度全量测试', 'cd BasicIRSTD; python test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar'],
     ['重新生成报告 / PPT', 'python docs\\make_report_docx.py  /  python docs\\make_ppt.py'],
 ]
 
@@ -312,7 +312,7 @@ def main():
     heading(doc, '3.1 演示前准备（建议提前 10 分钟完成）', 2)
     table(doc, ['项目', '操作'], PREP_ROWS, widths=[2.4, 12.0], font_size=9,
           caption='表 2  演示准备清单')
-    para(doc, '注意：两个 GUI 首次启动需要 5~10 秒加载数据与权重（深度 GUI 还要加载 0.88MB 权重到显存），'
+    para(doc, '注意：GUI 首次启动需要 5~10 秒加载数据与权重（统一界面还要加载 0.88MB 权重到显存），'
               '务必提前打开，避免现场等待。')
 
     heading(doc, '3.2 演示流程 A：完整版（约 2 分 35 秒）', 2)

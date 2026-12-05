@@ -6,7 +6,7 @@
 - 自适应筛选 alpha：0.5 / 0.6 / 0.7
 
 用法：
-    python scripts/grid_search.py --frames 600
+    python scripts/_archive/grid_search.py --frames 600
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from improved import local_normalize, mpcm_response, postprocess, top_hat_response  # noqa: E402

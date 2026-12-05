@@ -1,7 +1,7 @@
 """改进算法 V2 参数扫描（IRDST test 子集）。
 
 用法：
-    python scripts/tune_v2.py --frames 150
+    python scripts/_archive/tune_v2.py --frames 150
 扫描 k / win / topk，输出目标级 Pd 与像素级 Fa。
 """
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from improved import detect_improved  # noqa: E402
