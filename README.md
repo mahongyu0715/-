@@ -16,32 +16,36 @@
 
 ```
 ir_small_target/
-├─ src/
-│  ├─ algorithms.py   # Top-hat、MPCM 基线
-│  ├─ improved.py     # 改进算法 V2（最终配置）
-│  ├─ metrics.py      # Pd / Fa / F1 / 目标级匹配
-│  └─ video.py        # 检测结果叠加与视频
-├─ scripts/
-│  ├─ eval_improved.py     # 基线 vs 改进对比
-│  ├─ eval_full_mp.py      # 全量指标（多进程）
-│  ├─ make_3000_video.py   # 3000 帧检测视频
-│  ├─ ablation.py          # 消融实验
-│  ├─ course_points_demo.py # 课程知识点演示图
-│  ├─ run_basicirstd.py  # 四数据集基线评测
-│  ├─ eval_basicirstd_masks.py / make_basicirstd_video.py  # 深度预测统一评估 / 深度检测视频
-│  ├─ fusion_experiment.py # TRV 免训练复核实验
-│  ├─ make_deep_figures.py # 训练曲线/工作点/融合图
-│  ├─ make_report_figures.py / make_ppt_assets.py / make_roc.py
-│  ├─ inspect_dataset.py
-│  └─ _archive/          # 参数扫描等实验脚本（tune_v2、ablation_scan 等）
-├─ gui.py             # 传统方法 GUI（3 种方法，固定推荐配置）
-├─ BasicIRSTD/        # 深度对比分支（RDIAN，TGRS 2023）
-│  ├─ gui.py          # ★ 4 方法统一 GUI（RDIAN / 改进 V2 / MPCM / Top-hat）
-│  ├─ inference.py / test.py / train.py / net.py / model/
-│  ├─ datasets/       # 4 个数据集
-│  ├─ log/            # 训练权重（RDIAN_40.pth.tar）
-│  └─ results/        # 深度模型预测掩码
-├─ demo_synthetic.py  # 不依赖数据集的自检脚本
+├─ classic/                   # 传统方法（MPCM / Top-hat / 改进 V2，纯 CPU）
+│  ├─ src/
+│  │  ├─ algorithms.py   # Top-hat、MPCM 基线
+│  │  ├─ improved.py     # 改进算法 V2（最终配置）
+│  │  ├─ metrics.py      # Pd / Fa / F1 / 目标级匹配
+│  │  └─ video.py        # 检测结果叠加与视频
+│  ├─ scripts/
+│  │  ├─ eval_improved.py / eval_full_mp.py / eval_baseline_mp.py
+│  │  ├─ ablation.py / make_roc.py
+│  │  ├─ make_3000_video.py / make_report_figures.py / make_ppt_assets.py
+│  │  ├─ course_points_demo.py / run_basicirstd.py / inspect_dataset.py
+│  │  └─ _archive/       # 参数扫描等实验脚本（tune_v2、ablation_scan 等）
+│  ├─ results/           # 传统方法指标 CSV、视频、演示图（不入库）
+│  ├─ gui.py             # 传统方法 GUI（3 种方法，固定推荐配置）
+│  └─ demo_synthetic.py  # 不依赖数据集的自检脚本
+├─ deep/                      # 深度方法（RDIAN，PyTorch；源自 BasicIRSTD 工具箱）
+│  ├─ gui.py             # ★ 4 方法统一 GUI（RDIAN / 改进 V2 / MPCM / Top-hat）
+│  ├─ train.py / test.py / inference.py / evaluate.py / cal_params.py
+│  ├─ net.py / model/ / dataset.py / utils.py / loss.py / metrics.py
+│  ├─ datasets/          # 与 ../data 为硬链接（同一份实体）
+│  ├─ log/               # 训练权重（RDIAN_40.pth.tar）与训练日志
+│  ├─ results/           # 深度模型预测掩码
+│  └─ README.md          # 深度分支说明
+├─ shared/                    # 联合实验（同时用到 classic 与 deep）
+│  ├─ scripts/
+│  │  ├─ fusion_experiment.py      # TRV 免训练复核（深度检出 × 传统响应）
+│  │  ├─ eval_basicirstd_masks.py  # 深度掩码统一口径评估
+│  │  ├─ make_basicirstd_video.py  # 深度检测视频
+│  │  └─ make_deep_figures.py      # 训练曲线/方法对比/工作点/融合图
+│  └─ results/           # 深度指标、检测视频、对比图（不入库）
 ├─ docs/
 │  ├─ 文献调研.md
 │  ├─ 报告大纲.md
@@ -52,49 +56,53 @@ ir_small_target/
 │  ├─ 答辩讲稿与现场演示手册.docx
 │  ├─ 课程设计项目使用说明.docx
 │  └─ make_report_docx.py / make_ppt.py / make_speech_docx.py / make_usage_docx.py
-├─ requirements.txt   # 传统方法 + 深度对比 + 出图脚本依赖
-├─ data/              # IRDST_real、IRSTD-1K、NUAA-SIRST、NUDT-SIRST（不入库）
-└─ results/           # 指标 CSV、视频、演示图（不入库）
+├─ data/                # IRDST_real、IRSTD-1K、NUAA-SIRST、NUDT-SIRST（classic 与 deep 共用，不入库）
+├─ requirements.txt     # 传统方法 + 深度对比 + 出图脚本依赖
+└─ .vscode/             # 16 个一键任务（传统 15 个 + 统一 GUI 1 个）
 ```
 
 ## 环境
 
 - Python 3.13（`D:\sdxx\anaconda3\python.exe`）
-- 传统方法：OpenCV 5.0、numpy 2.3、imageio-ffmpeg（视频编码）
-- 深度对比（`BasicIRSTD/`）：PyTorch 2.7.1+cu126、torchvision 0.22.1、scikit-image、tqdm
+- 传统方法（`classic/`）：OpenCV 5.0、numpy 2.3、imageio-ffmpeg（视频编码）
+- 深度方法（`deep/`）：PyTorch 2.7.1+cu126、torchvision 0.22.1、scikit-image、tqdm
 - 一键安装：`pip install -r requirements.txt`；GPU 版 torch 用
   `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126`
 
 ## 数据集
 
 - **IRDST_real**（主数据集）：`data/IRDST_real`，train 32,523 帧 + test 8,130 帧，720×480；
-- 补充：`data/IRSTD-1K`、`data/NUAA-SIRST`、`data/NUDT-SIRST`。
+- 补充：`data/IRSTD-1K`、`data/NUAA-SIRST`、`data/NUDT-SIRST`；
+- `deep/datasets/` 与 `data/` 是**硬链接**（同一份实体文件），删除任一侧不影响另一侧读取，磁盘只占一份。
 
 ## 快速开始
 
 ```powershell
 $py = 'D:\sdxx\anaconda3\python.exe'
 
-# 演示 GUI（传统 3 方法）
-& $py gui.py
+# 传统 GUI（改进 V2 / MPCM / Top-hat）
+cd classic; & $py gui.py
 
-# 演示 GUI（4 方法统一界面：RDIAN + 改进 V2 / MPCM / Top-hat，答辩用）
-cd BasicIRSTD; & $py gui.py
+# 统一 GUI（4 方法同窗切换：RDIAN + 传统三方法，答辩用）
+cd deep; & $py gui.py
 
 # 基线 vs 改进（600 帧快速对比）
-& $py scripts\eval_improved.py --frames 600
+cd classic; & $py scripts\eval_improved.py --frames 600
 
 # 全量指标（8,130 帧，约 4 分钟）
-& $py scripts\eval_full_mp.py --workers 8 --k 3.0 --topk 50 --alpha 0.6
+cd classic; & $py scripts\eval_full_mp.py --workers 8 --k 3.0 --topk 50 --alpha 0.6
 
 # 3000 帧检测视频
-& $py scripts\make_3000_video.py --frames 3000 --k 3.0 --topk 50 --alpha 0.6
+cd classic; & $py scripts\make_3000_video.py --frames 3000 --k 3.0 --topk 50 --alpha 0.6
 
 # 消融实验
-& $py scripts\ablation.py --frames 600
+cd classic; & $py scripts\ablation.py --frames 600
+
+# 联合实验：TRV 免训练复核（深度检出 × 传统响应）
+cd ..\shared; & $py scripts\fusion_experiment.py --workers 8 --out results\fusion
 ```
 
-VS Code 里 `Ctrl+Shift+B` 可选任务运行（`.vscode/tasks.json`，15 个任务）。
+VS Code 里 `Ctrl+Shift+B` 可选任务运行（`.vscode/tasks.json`，16 个任务，路径均已按新结构配好）。
 
 ## 最终结果（IRDST test 全量 8,130 帧）
 
@@ -136,7 +144,7 @@ alpha=0.5 的 Pd 稍高但虚警增多。不存在 Pd/Fa/F1 同时最优的单�
 
 - K=1 时 F1 0.829，与深度模型 RDIAN（0.842）仅差 0.013，但召回降到 0.825；
 - K=50 时召回 0.958，与 RDIAN（0.966）仅差 0.008；
-- 原始数据：`results/topk_sweep/operating_points.csv`，曲线图：`results/report_figures_deep/fig_operating_curve.png`。
+- 原始数据：`classic/results/topk_sweep/operating_points.csv`，曲线图：`shared/results/report_figures_deep/fig_operating_curve.png`。
 
 结论：改进 V2 提供的是一条**可调工作曲线**——预警场景取高召回（K=50），
 确认场景取高精度（K=1），而不是单点最优。
@@ -146,7 +154,7 @@ alpha=0.5 的 Pd 稍高但虚警增多。不存在 Pd/Fa/F1 同时最优的单�
 为客观评估传统方法的能力边界，补充了深度学习对照实验。
 
 - **模型**：RDIAN（IRDST 数据集原论文方法，TGRS 2023），参数量 0.217M；
-- **实现**：BasicIRSTD 工具箱（`BasicIRSTD/` 子目录，即 `D:\course-design\ir_small_target\BasicIRSTD`）；
+- **实现**：`deep/` 分支（RDIAN 网络与训练流程源自 BasicIRSTD 工具箱）；
 - **训练**：IRDST 训练集 32,523 帧，40 epochs，Adagrad lr=0.005，batch 16 + bf16 混合精度；
   4GB 显存的 RTX 3050 上峰值显存 1.5GB，GPU 锁频 1200MHz 控温（65℃），耗时约 6.6 小时；
 - **评估**：与改进 V2 使用完全相同的统一脚本（目标级匹配距离 4 像素）。
@@ -182,15 +190,15 @@ alpha=0.5 的 Pd 稍高但虚警增多。不存在 Pd/Fa/F1 同时最优的单�
 - τ=6：F1 +1.9 个百分点且 **Fa 降低 27%**，汇总精度 0.656→0.720；
 - 并集融合使 F1 掉到 0.49，说明传统方法应作“过滤器”而非“补充器”。
 
-相关脚本：`scripts/fusion_experiment.py`，结果：`results/fusion/summary.csv`，
-图：`results/report_figures_deep/fig_fusion.png`。
+相关脚本：`shared/scripts/fusion_experiment.py`，结果：`shared/results/fusion/summary.csv`，
+图：`shared/results/report_figures_deep/fig_fusion.png`。
 
 相关脚本：
-- `scripts/eval_basicirstd_masks.py`：用统一口径评估 BasicIRSTD 输出的预测掩码；
-- `scripts/make_basicirstd_video.py`：基于深度模型预测掩码生成检测视频；
-- `scripts/make_deep_figures.py`：生成训练曲线、方法对比、工作点曲线；
-- `scripts/make_ppt_assets.py`：生成答辩配图（目标尺寸分布、算法流程图、Top-hat/MPCM 原理图、消融图、场景图、失败案例）；
-- `scripts/fusion_experiment.py`：TRV 复核实验（传统响应引导的深度检出过滤）；
+- `shared/scripts/eval_basicirstd_masks.py`：用统一口径评估 BasicIRSTD 输出的预测掩码；
+- `shared/scripts/make_basicirstd_video.py`：基于深度模型预测掩码生成检测视频；
+- `shared/scripts/make_deep_figures.py`：生成训练曲线、方法对比、工作点曲线；
+- `classic/scripts/make_ppt_assets.py`：生成答辩配图（目标尺寸分布、算法流程图、Top-hat/MPCM 原理图、消融图、场景图、失败案例）；
+- `shared/scripts/fusion_experiment.py`：TRV 复核实验（传统响应引导的深度检出过滤）；
 - `docs/make_ppt.py`：生成 25 页图文答辩 PPT。
 
 
@@ -207,29 +215,29 @@ alpha=0.5 的 Pd 稍高但虚警增多。不存在 Pd/Fa/F1 同时最优的单�
 
 ## 3000 帧检测视频
 
-`results/improved_full/detection_3000.mp4`（3000 帧 / 10 fps / 720×480 / 最终配置），
+`classic/results/improved_full/detection_3000.mp4`（3000 帧 / 10 fps / 720×480 / 最终配置），
 红色方框=算法检测、绿色圆环=人工标注真值、左上角显示帧号与检测数。
 为便于观看，视频展示时每帧最多保留 **3 个候选**（按响应峰值排序，参数 `--display-topk 3`，
 对应工作点 K=3：目标级 Pd 0.923 / F1 0.614）；
-指标评估使用完整候选（最多 50 个），指标以 `results/improved_full/summary.csv` 为准。
+指标评估使用完整候选（最多 50 个），指标以 `classic/results/improved_full/summary.csv` 为准。
 
 重新生成（参数可改）：
 
 ```powershell
-python scripts\make_3000_video.py --frames 3000 --display-topk 3
-python scripts\make_3000_video.py --frames 3000 --display-topk 5   # 旧版展示口径
+cd classic; python scripts\make_3000_video.py --frames 3000 --display-topk 3
+cd classic; python scripts\make_3000_video.py --frames 3000 --display-topk 5   # 旧版展示口径
 ```
 
 ## 课程知识点对应（老师要求 ≥3 个）
 
 | 知识点 | 体现 | 演示图 |
 |---|---|---|
-| 灰度空间 / 图像增强 | 红外灰度处理、直方图均衡 | results\course_points\01_gray.png |
-| 频域空间 | 傅里叶频谱 + 频域高通 | results\course_points\02_frequency.png |
-| 形态学滤波 | Top-hat 开运算背景估计 | results\course_points\03_morphology.png |
-| 边缘检测 | Sobel / Laplacian 对比 | results\course_points\04_edge.png |
-| 图像分割 | 自动阈值 + 连通域 | results\course_points\05_segmentation.png |
-| 图像特征描述 | 面积/峰值/对比度特征 | results\course_points\06_features.png |
+| 灰度空间 / 图像增强 | 红外灰度处理、直方图均衡 | classic\results\course_points\01_gray.png |
+| 频域空间 | 傅里叶频谱 + 频域高通 | classic\results\course_points\02_frequency.png |
+| 形态学滤波 | Top-hat 开运算背景估计 | classic\results\course_points\03_morphology.png |
+| 边缘检测 | Sobel / Laplacian 对比 | classic\results\course_points\04_edge.png |
+| 图像分割 | 自动阈值 + 连通域 | classic\results\course_points\05_segmentation.png |
+| 图像特征描述 | 面积/峰值/对比度特征 | classic\results\course_points\06_features.png |
 
 ## 报告材料
 
@@ -240,17 +248,17 @@ python scripts\make_3000_video.py --frames 3000 --display-topk 5   # 旧版展�
 - `docs/文献调研.md`：传统/深度方法、数据集、指标、参考文献；
 - `docs/报告大纲.md`：报告结构、结果表、消融、分工模板；
 - `docs/PPT大纲.md`：7 分钟汇报节奏、答辩预案；
-- `results/report_figures_deep/`：训练曲线、方法对比、工作点曲线、Pd–F1 权衡图。
+- `shared/results/report_figures_deep/`：训练曲线、方法对比、工作点曲线、Pd–F1 权衡图。
 
 ## 交付说明
 
-- **代码**：`src/`（算法）+ `scripts/`（评测/视频/消融/知识点）+ `gui.py`（传统 GUI）
-  + `BasicIRSTD/`（深度对比：RDIAN 推理、4 方法统一 GUI、训练/测试脚本）；
+- **代码**：`classic/`（算法 + 评测/视频/消融/知识点脚本 + 传统 GUI）+ `deep/`（RDIAN 推理、4 方法统一 GUI、训练/测试脚本）
+  + `shared/`（TRV 复核、深度掩码评估、对比配图）；
 - **文档**：`docs/课程设计报告_红外弱小目标检测.docx`（完整报告）、`docs/课程设计答辩_红外弱小目标检测.pptx`、
   `docs/答辩讲稿与现场演示手册.docx`、`docs/课程设计项目使用说明.docx`、
   `docs/文献调研.md`、`docs/报告大纲.md`、`docs/PPT大纲.md`、`docs/改进说明.md`；
-- **结果**：`results/improved_full/`（最终指标 + 3000 帧视频）、`results/ablation/`（消融）、
-  `results/course_points/`（6 张知识点图）、`results/IRDST_real_test` 等（基线指标）；
+- **结果**：`classic/results/improved_full/`（最终指标 + 3000 帧视频）、`classic/results/ablation/`（消融）、
+  `classic/results/course_points/`（6 张知识点图）、`classic/results/IRDST_real_test` 等（基线指标），`shared/results/`（深度指标、融合、对比图）；
 - **数据集**：`data/` 共 4.84GB（IRDST_real 4 万+帧、IRSTD-1K、NUAA-SIRST、NUDT-SIRST），
   未打包进交付 zip，随项目目录一起提交；
-- **归档**：`scripts/_archive/`、`results/_archive/` 为参数扫描过程记录，不影响复现。
+- **归档**：`classic/scripts/_archive/`、`classic/results/_archive/` 为参数扫描过程记录，不影响复现。

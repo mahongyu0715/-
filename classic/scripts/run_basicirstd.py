@@ -7,9 +7,9 @@
       img_idx/train_<name>.txt
       img_idx/test_<name>.txt
 
-用法：
-    python scripts/run_basicirstd.py --dataset-dir data/IRSTD-1K --split test
-    python scripts/run_basicirstd.py --dataset-dir data/IRDST --split test --max-frames 300
+用法（在 classic 目录下运行）：
+    python scripts/run_basicirstd.py --dataset-dir ../data/IRSTD-1K --split test
+    python scripts/run_basicirstd.py --dataset-dir ../data/IRDST_real --split test --max-frames 300
 """
 from __future__ import annotations
 

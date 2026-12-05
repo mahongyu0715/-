@@ -2,7 +2,7 @@
   "python.defaultInterpreterPath": "D:\\sdxx\\anaconda3\\python.exe",
   "python.terminal.activateEnvironment": false,
   "python.analysis.extraPaths": [
-    "${workspaceFolder}/src"
+    "${workspaceFolder}/classic/src"
   ],
   "files.encoding": "utf8",
   "files.autoGuessEncoding": true,

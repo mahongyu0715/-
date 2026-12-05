@@ -134,7 +134,7 @@ SPEECH = {
 
 DEMO_ROWS = [
     ['演示 1', '深度模型（默认）',
-     '1) 启动 BasicIRSTD 目录的 gui.py（默认 RDIAN，自动加载 epoch 40）\n2) 点"检测"\n3) 指向状态栏：0.217M、cuda、54ms、目标级 PD',
+     '1) 启动 deep 目录的 gui.py（默认 RDIAN，自动加载 epoch 40）\n2) 点"检测"\n3) 指向状态栏：0.217M、cuda、54ms、目标级 PD',
      '同一帧只框出 1~2 个目标，几乎无虚警',
      '25 秒'],
     ['演示 2', '传统方法：改进 V2',
@@ -160,8 +160,8 @@ DEMO_ROWS = [
 ]
 
 PREP_ROWS = [
-    ['环境', '确认项目目录可访问：D:\\course-design\\ir_small_target（深度对比在其中的 BasicIRSTD 子目录）'],
-    ['启动', 'cd D:\\course-design\\ir_small_target\\BasicIRSTD  →  python gui.py'],
+    ['环境', '确认项目目录可访问：D:\\course-design\\ir_small_target（深度方法在其中的 deep 子目录）'],
+    ['启动', 'cd D:\\course-design\\ir_small_target\\deep  →  python gui.py'],
     ['默认状态', '自动加载 datasets/IRDST-real 的 test 序列（8,130 帧）与 RDIAN_40 权重，模型下拉默认 RDIAN'],
     ['视频', '无需外部播放器：GUI 自带"播放视频/暂停视频"切换与"↩ 返回图像"，默认加载检测视频；也可点"选择视频"切换'],
     ['窗口', '窗口最大化；可设置环境变量 IR_GUI_TOPMOST=1 让窗口置顶'],
@@ -210,15 +210,15 @@ QA_ROWS = [
 ]
 
 CMD_ROWS = [
-    ['传统方法全量指标', 'python scripts\\eval_full_mp.py --workers 8 --k 3.0 --topk 50 --alpha 0.6'],
-    ['工作点扫描（K=1/2/3/5）', 'python scripts\\eval_full_mp.py --workers 8 --topk 3'],
-    ['消融实验', 'python scripts\\ablation.py --frames 600'],
-    ['3000 帧视频（K=3）', 'python scripts\\make_3000_video.py --frames 3000 --display-topk 3'],
-    ['TRV 复核实验', 'python scripts\\fusion_experiment.py --workers 8 --out results\\fusion'],
-    ['传统 GUI（3 种方法）', 'python gui.py'],
-    ['统一 GUI（4 种方法，答辩用）', 'cd BasicIRSTD; python gui.py'],
-    ['工作点演示 K=1', 'cd BasicIRSTD; python gui.py --model "改进 V2（传统）" --k 1'],
-    ['深度全量测试', 'cd BasicIRSTD; python test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar'],
+    ['传统方法全量指标', 'cd classic; python scripts\\eval_full_mp.py --workers 8 --k 3.0 --topk 50 --alpha 0.6'],
+    ['工作点扫描（K=1/2/3/5）', 'cd classic; python scripts\\eval_full_mp.py --workers 8 --topk 3'],
+    ['消融实验', 'cd classic; python scripts\\ablation.py --frames 600'],
+    ['3000 帧视频（K=3）', 'cd classic; python scripts\\make_3000_video.py --frames 3000 --display-topk 3'],
+    ['TRV 复核实验', 'cd shared; python scripts\\fusion_experiment.py --workers 8 --out results\\fusion'],
+    ['传统 GUI（3 种方法）', 'cd classic; python gui.py'],
+    ['统一 GUI（4 种方法，答辩用）', 'cd deep; python gui.py'],
+    ['工作点演示 K=1', 'cd deep; python gui.py --model "改进 V2（传统）" --k 1'],
+    ['深度全量测试', 'cd deep; python test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar'],
     ['重新生成报告 / PPT', 'python docs\\make_report_docx.py  /  python docs\\make_ppt.py'],
 ]
 
@@ -316,7 +316,7 @@ def main():
               '务必提前打开，避免现场等待。')
 
     heading(doc, '3.2 演示流程 A：完整版（约 2 分 35 秒）', 2)
-    para(doc, '说明：所有方法已合并到 BasicIRSTD 项目的同一个 gui.py 中，'
+    para(doc, '说明：所有方法已合并到 deep 分支的同一个 gui.py 中，'
               '下拉框只有四项（RDIAN、改进 V2、MPCM、Top-hat），无需切换窗口。')
     table(doc, ['序号', '演示内容', '操作步骤', '讲解要点', '时长'], DEMO_ROWS,
           widths=[1.3, 3.0, 6.2, 4.0, 1.4], font_size=8.5,
@@ -347,7 +347,7 @@ def main():
     table(doc, ['异常情况', '应对措施'], [
         ['GUI 打不开或报错', '立即切换为播放检测视频，并用 PPT 第 16、18 页截图讲解；不要在台上排查代码'],
         ['RDIAN 权重加载慢/显存不足', '切到"改进 V2（传统）"，纯 CPU 不受影响；或先讲深度结论再看界面'],
-        ['传统方法模块找不到', '确认 D:\\course-design\\ir_small_target\\src 存在；否则只用 RDIAN 演示'],
+        ['传统方法模块找不到', '确认 D:\\course-design\\ir_small_target\\classic\\src 存在；否则只用 RDIAN 演示'],
         ['投影分辨率低导致看不清', '窗口最大化，只演示"改进 V2 vs Top-hat"两帧对比'],
         ['时间被压缩', '执行演示流程 B（55 秒），其余用 PPT 截图说明'],
     ], widths=[4.6, 9.8], font_size=9.5, caption='表 4  演示应急预案')

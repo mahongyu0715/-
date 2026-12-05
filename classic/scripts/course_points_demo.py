@@ -33,7 +33,7 @@ from improved import detect_improved  # noqa: E402
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei"]
 plt.rcParams["axes.unicode_minus"] = False
 
-DATA = ROOT / "data" / "IRDST_real"
+DATA = ROOT.parent / "data" / "IRDST_real"
 OUT = ROOT / "results" / "course_points"
 
 

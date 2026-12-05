@@ -20,7 +20,7 @@ from improved import detect_improved  # noqa: E402
 from metrics import target_level_match  # noqa: E402
 from video import annotate_frame  # noqa: E402
 
-DATA = ROOT / "data" / "IRDST_real"
+DATA = ROOT.parent / "data" / "IRDST_real"
 OUT = ROOT / "results" / "demo_frames"
 MAX_SCAN = 3000
 NEED = 10

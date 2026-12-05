@@ -37,7 +37,7 @@ def load_data(base: Path, n: int) -> tuple[list[np.ndarray], list[np.ndarray]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=str(ROOT / "data" / "IRDST_real"))
+    ap.add_argument("--data", default=str(ROOT.parent / "data" / "IRDST_real"))
     ap.add_argument("--frames", type=int, default=120)
     ap.add_argument("--ratio", type=float, default=0.002)
     args = ap.parse_args()

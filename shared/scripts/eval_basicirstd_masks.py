@@ -20,7 +20,7 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT.parent / "classic" / "src"))
 
 from metrics import detection_metrics, target_level_match  # noqa: E402
 
@@ -52,7 +52,7 @@ def _eval_one(task: tuple[str, str, float]) -> dict | None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pred-dir", required=True, help="RDIAN 预测掩码目录")
-    ap.add_argument("--data", default=str(ROOT / "data" / "IRDST_real"))
+    ap.add_argument("--data", default=str(ROOT.parent / "data" / "IRDST_real"))
     ap.add_argument("--split", default="test")
     ap.add_argument("--frames", type=int, default=0)
     ap.add_argument("--workers", type=int, default=8)

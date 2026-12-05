@@ -68,7 +68,7 @@ def _eval_one(task: tuple[str, str, str, float]) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=str(ROOT / "data" / "IRDST_real"))
+    ap.add_argument("--data", default=str(ROOT.parent / "data" / "IRDST_real"))
     ap.add_argument("--split", default="test")
     ap.add_argument("--frames", type=int, default=600)
     ap.add_argument("--workers", type=int, default=8)

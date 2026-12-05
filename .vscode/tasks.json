@@ -9,7 +9,7 @@
         "demo_synthetic.py"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "group": {
         "kind": "build",
@@ -24,14 +24,14 @@
       "args": [
         "scripts\\run_basicirstd.py",
         "--dataset-dir",
-        "data\\IRSTD-1K",
+        "..\\data\\IRSTD-1K",
         "--split",
         "test",
         "--out",
         "results"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -42,14 +42,14 @@
       "args": [
         "scripts\\run_basicirstd.py",
         "--dataset-dir",
-        "data\\NUAA-SIRST",
+        "..\\data\\NUAA-SIRST",
         "--split",
         "test",
         "--out",
         "results"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -60,14 +60,14 @@
       "args": [
         "scripts\\run_basicirstd.py",
         "--dataset-dir",
-        "data\\NUDT-SIRST",
+        "..\\data\\NUDT-SIRST",
         "--split",
         "test",
         "--out",
         "results"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -78,7 +78,7 @@
       "args": [
         "scripts\\run_basicirstd.py",
         "--dataset-dir",
-        "data\\IRDST_real",
+        "..\\data\\IRDST_real",
         "--split",
         "test",
         "--out",
@@ -87,7 +87,7 @@
         "400"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -101,7 +101,7 @@
         "600"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -115,7 +115,7 @@
         "100"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -126,10 +126,10 @@
       "args": [
         "scripts\\inspect_dataset.py",
         "--data",
-        "data\\IRDST_real"
+        "..\\data\\IRDST_real"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -138,7 +138,7 @@
       "type": "shell",
       "command": "D:\\sdxx\\anaconda3\\python.exe",
       "args": [
-        "scripts\\\\eval_full_mp.py",
+        "scripts\\eval_full_mp.py",
         "--workers",
         "8",
         "--k",
@@ -149,7 +149,7 @@
         "0.6"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -163,7 +163,7 @@
         "600"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -172,7 +172,7 @@
       "type": "shell",
       "command": "D:\\sdxx\\anaconda3\\python.exe",
       "args": [
-        "scripts\\\\make_3000_video.py",
+        "scripts\\make_3000_video.py",
         "--frames",
         "3000",
         "--k",
@@ -183,7 +183,7 @@
         "0.6"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -195,7 +195,7 @@
         "gui.py"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -207,7 +207,7 @@
         "scripts\\course_points_demo.py"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -223,7 +223,7 @@
         "8"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -237,7 +237,7 @@
         "8"
       ],
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}\\classic"
       },
       "problemMatcher": []
     },
@@ -249,7 +249,7 @@
         "gui.py"
       ],
       "options": {
-        "cwd": "${workspaceFolder}\\BasicIRSTD"
+        "cwd": "${workspaceFolder}\\deep"
       },
       "problemMatcher": []
     }

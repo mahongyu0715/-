@@ -31,7 +31,7 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / 'src'))
+sys.path.insert(0, str(ROOT.parent / 'classic' / 'src'))
 
 from improved import detect_improved, local_normalize, mpcm_response, top_hat_response  # noqa: E402
 
@@ -156,10 +156,10 @@ def eval_frame(task):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data', default=str(ROOT / 'data' / 'IRDST_real'))
+    ap.add_argument('--data', default=str(ROOT.parent / 'data' / 'IRDST_real'))
     ap.add_argument('--split', default='test')
     ap.add_argument('--pred-dir',
-                    default=str(ROOT / 'BasicIRSTD' / 'results' / 'IRDST-real' / 'RDIAN'))
+                    default=str(ROOT.parent / 'deep' / 'results' / 'IRDST-real' / 'RDIAN'))
     ap.add_argument('--workers', type=int, default=8)
     ap.add_argument('--frames', type=int, default=0)
     ap.add_argument('--out', default=str(ROOT / 'results' / 'fusion'))

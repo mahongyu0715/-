@@ -129,13 +129,13 @@ def build():
         doc,
         ["题目要求", "完成情况", "对应文件"],
         [
-            ["针对弱目标（<9×9）设计算法模型", "完成：Top-hat / MPCM 两条基线 + 改进算法 V2", "src\\algorithms.py、src\\improved.py"],
-            ["提出改进策略", "完成：MPCM+Top-hat 融合 + 局部归一化 + 自适应候选筛选，并有消融实验", "src\\improved.py、results\\ablation\\"],
-            ["在 IRDST 数据集上测试", "完成：test 8,130 帧 + train 32,523 帧全量", "results\\improved_full\\"],
-            ["给出定量评价结果", "完成：像素级 Pd/Fa/F1 + 目标级 Pd，含与基线对比", "results\\ 下各 metrics.csv"],
-            ["不少于 3000 张图片检测结果（视频）", "完成：3,000 帧检测视频，10 fps", "results\\improved_full\\detection_3000.mp4"],
-            ["完整代码", "完成：src 4 个模块 + scripts 14 个脚本 + BasicIRSTD 深度对比分支", "src\\、scripts\\、BasicIRSTD\\"],
-            ["（拓展）深度学习对比", "完成：RDIAN 训练与评估 + TRV 免训练复核（目标级 F1 0.863）", "BasicIRSTD\\、results\\fusion\\"],
+            ["针对弱目标（<9×9）设计算法模型", "完成：Top-hat / MPCM 两条基线 + 改进算法 V2", "classic\\src\\algorithms.py、classic\\src\\improved.py"],
+            ["提出改进策略", "完成：MPCM+Top-hat 融合 + 局部归一化 + 自适应候选筛选，并有消融实验", "classic\\src\\improved.py、classic\\results\\ablation\\"],
+            ["在 IRDST 数据集上测试", "完成：test 8,130 帧 + train 32,523 帧全量", "classic\\results\\improved_full\\"],
+            ["给出定量评价结果", "完成：像素级 Pd/Fa/F1 + 目标级 Pd，含与基线对比", "classic\\results\\ 下各 metrics.csv"],
+            ["不少于 3000 张图片检测结果（视频）", "完成：3,000 帧检测视频，10 fps", "classic\\results\\improved_full\\detection_3000.mp4"],
+            ["完整代码", "完成：src 4 个模块 + scripts 14 个脚本 + deep 深度分支", "classic\\src\\、classic\\scripts\\、deep\\"],
+            ["（拓展）深度学习对比", "完成：RDIAN 训练与评估 + TRV 免训练复核（目标级 F1 0.863）", "deep\\、shared\\results\\fusion\\"],
             ["报告/PPT 材料（课程要求）", "提供了完整报告、答辩 PPT、讲稿手册与三份大纲", "docs\\"],
         ],
         widths=[3.5, 7.0, 4.5],
@@ -170,17 +170,17 @@ def build():
         ["文件夹 / 文件", "作用", "你需要看吗"],
         [
             ["README.md", "项目总说明：环境、数据、命令、最终结果表", "要看，第一份文件"],
-            ["src\\", "核心算法代码（5 个模块）", "写报告/答辩时看代码用"],
-            ["src\\algorithms.py", "基线方法：Top-hat、MPCM、阈值分割", "了解基线即可"],
-            ["src\\improved.py", "★ 改进算法 V2 的核心代码（答辩重点）", "重点看"],
-            ["src\\metrics.py", "评价指标：Pd、Fa、F1、目标级匹配", "了解"],
-            ["src\\video.py", "检测结果画框、拼视频的工具函数", "不用细看"],
+            ["classic\\src\\", "核心算法代码（5 个模块）", "写报告/答辩时看代码用"],
+            ["classic\\src\\algorithms.py", "基线方法：Top-hat、MPCM、阈值分割", "了解基线即可"],
+            ["classic\\src\\improved.py", "★ 改进算法 V2 的核心代码（答辩重点）", "重点看"],
+            ["classic\\src\\metrics.py", "评价指标：Pd、Fa、F1、目标级匹配", "了解"],
+            ["classic\\src\\video.py", "检测结果画框、拼视频的工具函数", "不用细看"],
             ["gui.py", "传统方法演示 GUI（改进 V2 / MPCM / Top-hat）", "可选，答辩用统一界面"],
-            ["scripts\\", "实验脚本：跑数据、评估、消融、生成视频（14 个，另有 _archive 归档）", "知道名字即可"],
+            ["classic\\scripts\\", "实验脚本：跑数据、评估、消融、生成视频（14 个，另有 _archive 归档）", "知道名字即可"],
             ["data\\", "数据集（IRDST_real 等 4 个数据集）", "不用打开，很大"],
-            ["results\\", "★ 所有实验结果：视频、指标表、对比图", "重点看"],
-            ["BasicIRSTD\\", "★ 深度对比分支：RDIAN 推理、4 方法统一 GUI、训练/测试脚本", "答辩演示用 BasicIRSTD\\gui.py"],
-            ["BasicIRSTD\\gui.py", "★ 答辩用的统一 GUI：RDIAN + 3 种传统方法同窗切换", "重点看"],
+            ["classic\\results\\", "★ 所有实验结果：视频、指标表、对比图", "重点看"],
+            ["deep\\", "★ 深度对比分支：RDIAN 推理、4 方法统一 GUI、训练/测试脚本", "答辩演示用 deep\\gui.py"],
+            ["deep\\gui.py", "★ 答辩用的统一 GUI：RDIAN + 3 种传统方法同窗切换", "重点看"],
             ["docs\\", "★ 报告、PPT、答辩讲稿、使用说明与三份大纲", "重点看"],
             [".vscode\\tasks.json", "VS Code 一键运行的任务配置（16 个任务）", "运行实验用"],
             ["demo_synthetic.py", "不依赖数据集的自检脚本（验证环境）", "可选"],
@@ -193,17 +193,17 @@ def build():
     doc.add_heading("三、打开项目后，先看这 4 样", level=1)
     add_para(
         doc,
-        "1. results\\improved_full\\detection_3000.mp4 —— 这是题目要求的 3000 帧检测视频，"
+        "1. classic\\results\\improved_full\\detection_3000.mp4 —— 这是题目要求的 3000 帧检测视频，"
         "双击用播放器打开。红色方框是算法检测结果，绿色圆环+十字是人工标注（真值），左上角显示帧号和该帧检测数。",
     )
     add_para(
         doc,
-        "2. results\\improved_full\\summary.csv —— 改进算法在测试集全量 8,130 帧上的汇总指标"
+        "2. classic\\results\\improved_full\\summary.csv —— 改进算法在测试集全量 8,130 帧上的汇总指标"
         "（用记事本或 Excel 打开）。",
     )
     add_para(
         doc,
-        "3. results\\IRDST_real_test\\metrics.csv —— 基线（Top-hat、MPCM）在测试集上的指标，"
+        "3. classic\\results\\IRDST_real_test\\metrics.csv —— 基线（Top-hat、MPCM）在测试集上的指标，"
         "用来和上面一行对比，写报告时直接引用。",
     )
     add_para(
@@ -248,51 +248,51 @@ def build():
         doc,
         ["任务名", "作用", "耗时", "输出"],
         [
-            ["1. 合成数据自检（demo）", "不依赖数据集，验证算法流程能跑通", "约 10 秒", "results\\demo_*.mp4 和一张示例图"],
-            ["2. 跑 IRSTD-1K 测试集基线", "补充数据集：IRSTD-1K 基线指标", "约 1 分钟", "results\\IRSTD-1K_test\\"],
-            ["3. 跑 NUAA-SIRST 测试集基线", "补充数据集：NUAA-SIRST 基线指标", "约 1 分钟", "results\\NUAA-SIRST_test\\"],
-            ["4. 跑 NUDT-SIRST 测试集基线", "补充数据集：NUDT-SIRST 基线指标", "约 2 分钟", "results\\NUDT-SIRST_test\\"],
-            ["5. 跑 IRDST 基线（test 全量）", "Top-hat / MPCM 在 IRDST 测试集全量的指标", "约 15 分钟", "results\\IRDST_real_test\\"],
-            ["6. 改进算法 600 帧对比", "★ 演示用：基线 vs 改进在同一批图上的对比", "约 1~2 分钟", "results\\compare\\"],
+            ["1. 合成数据自检（demo）", "不依赖数据集，验证算法流程能跑通", "约 10 秒", "classic\\results\\demo_*.mp4 和一张示例图"],
+            ["2. 跑 IRSTD-1K 测试集基线", "补充数据集：IRSTD-1K 基线指标", "约 1 分钟", "classic\\results\\IRSTD-1K_test\\"],
+            ["3. 跑 NUAA-SIRST 测试集基线", "补充数据集：NUAA-SIRST 基线指标", "约 1 分钟", "classic\\results\\NUAA-SIRST_test\\"],
+            ["4. 跑 NUDT-SIRST 测试集基线", "补充数据集：NUDT-SIRST 基线指标", "约 2 分钟", "classic\\results\\NUDT-SIRST_test\\"],
+            ["5. 跑 IRDST 基线（test 全量）", "Top-hat / MPCM 在 IRDST 测试集全量的指标", "约 15 分钟", "classic\\results\\IRDST_real_test\\"],
+            ["6. 改进算法 600 帧对比", "★ 演示用：基线 vs 改进在同一批图上的对比", "约 1~2 分钟", "classic\\results\\compare\\"],
             ["7. 改进算法参数扫描", "实验脚本：扫 k / alpha 等参数（已归档）", "约 5 分钟", "终端打印表格"],
             ["8. 检查数据集目录结构", "检查 IRDST 数据放得对不对", "几秒", "终端打印"],
-            ["9. 改进算法全量指标（多进程）", "★ 重新计算改进算法在 test 全量的指标", "约 4 分钟", "results\\improved_full\\summary.csv"],
-            ["10. 消融实验（600 帧）", "★ 证明每个改进点都有用（报告“充分性”评分）", "约 3 分钟", "results\\ablation\\ablation_metrics.csv"],
-            ["11. 生成 3000 帧检测视频", "★ 重新生成题目要求的视频", "约 6 分钟", "results\\improved_full\\detection_3000.mp4"],
+            ["9. 改进算法全量指标（多进程）", "★ 重新计算改进算法在 test 全量的指标", "约 4 分钟", "classic\\results\\improved_full\\summary.csv"],
+            ["10. 消融实验（600 帧）", "★ 证明每个改进点都有用（报告“充分性”评分）", "约 3 分钟", "classic\\results\\ablation\\ablation_metrics.csv"],
+            ["11. 生成 3000 帧检测视频", "★ 重新生成题目要求的视频", "约 6 分钟", "classic\\results\\improved_full\\detection_3000.mp4"],
             ["12. 打开演示 GUI（传统）", "传统 3 种方法的图形界面", "几秒", "弹出演示窗口"],
-            ["13. 课程知识点演示图", "生成 6 张课程知识点图（灰度/频域/形态学/边缘/分割/特征）", "约 10 秒", "results\\course_points\\"],
-            ["14. ROC 阈值扫描（600 帧）", "复现报告 4.6 节的 Pd-Fa 曲线", "约 10 分钟", "results\\roc\\"],
-            ["15. 基线多进程评估（全量）", "重算 Top-hat / MPCM 全量指标（含目标级 F1）", "约 5 分钟", "results\\IRDST_real_test\\"],
+            ["13. 课程知识点演示图", "生成 6 张课程知识点图（灰度/频域/形态学/边缘/分割/特征）", "约 10 秒", "classic\\results\\course_points\\"],
+            ["14. ROC 阈值扫描（600 帧）", "复现报告 4.6 节的 Pd-Fa 曲线", "约 10 分钟", "classic\\results\\roc\\"],
+            ["15. 基线多进程评估（全量）", "重算 Top-hat / MPCM 全量指标（含目标级 F1）", "约 5 分钟", "classic\\results\\IRDST_real_test\\"],
             ["16. 统一 GUI（4 方法，答辩用）", "★ 答辩演示：RDIAN + 改进 V2 / MPCM / Top-hat 同窗切换，内置视频播放", "先加载 5~10 秒", "弹出统一界面"],
         ],
         widths=[4.0, 6.5, 2.0, 3.0],
         font_size=8.5,
     )
-    add_para(doc, "备注：任务 7（参数扫描）为实验脚本，以归档路径（scripts\\_archive）保存；"
+    add_para(doc, "备注：任务 7（参数扫描）为实验脚本，以归档路径（classic\\scripts\\_archive）保存；"
                   "日常复现用任务 9（指标）和任务 11（视频），答辩演示用任务 16（统一 GUI）。")
 
     doc.add_heading("4.4 不想用任务界面？也可以手动敲命令", level=2)
     add_para(doc, "在 VS Code 底部终端（Ctrl + `）里直接粘贴命令，效果一样：")
-    add_code(doc, "& 'D:\\sdxx\\anaconda3\\python.exe' scripts\\eval_improved.py --frames 600")
+    add_code(doc, "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' scripts\\eval_improved.py --frames 600")
     add_para(doc, "这条是“基线 vs 改进算法 600 帧对比”。其他命令见附录一。")
 
     doc.add_heading("4.5 演示 GUI（答辩推荐）", level=2)
     add_para(
         doc,
-        "项目里有两个 GUI，答辩统一用任务 16（BasicIRSTD\\gui.py，4 种方法同窗切换）：",
+        "项目里有两个 GUI，答辩统一用任务 16（deep\\gui.py，4 种方法同窗切换）：",
     )
     add_table(
         doc,
         ["GUI", "启动方式", "能做什么"],
         [
-            ["统一界面（推荐）", "任务 16，或 cd BasicIRSTD 后 python gui.py",
+            ["统一界面（推荐）", "任务 16，或 cd deep 后 python gui.py",
              "RDIAN / 改进 V2 / MPCM / Top-hat 四种方法同窗切换；内置视频播放；可调传统 K"],
-            ["传统界面", "任务 12，或 python gui.py",
+            ["传统界面", "任务 12，或 cd classic 后 python gui.py",
              "只有传统 3 种方法；带知识点演示图按钮"],
         ],
         widths=[3.6, 5.6, 8.0],
     )
-    add_para(doc, "统一界面（BasicIRSTD\\gui.py）的界面元素：")
+    add_para(doc, "统一界面（deep\\gui.py）的界面元素：")
     add_table(
         doc,
         ["界面元素", "作用"],
@@ -321,17 +321,17 @@ def build():
         doc,
         ["文件", "内容", "什么时候用"],
         [
-            ["results\\improved_full\\detection_3000.mp4", "★ 3000 帧检测视频（红框=检测，绿框=真值）", "交作业、答辩演示"],
-            ["results\\improved_full\\summary.csv", "改进算法 test 全量 8,130 帧汇总：Pd 0.904 / Fa 0.145 / F1 0.399 / 目标级 0.958", "写报告数字引用"],
-            ["results\\improved_full\\per_frame_metrics.csv", "test 每帧的指标明细", "画曲线、找失败样例"],
-                        ["results\\ablation\\ablation_metrics.csv", "★ 消融实验：A/B/C/D 四个变体的指标", "答辩被问“改进点有没有用”时用"],
-            ["results\\IRDST_real_test\\metrics.csv", "基线 Top-hat / MPCM 的 test 全量指标", "和改进行对比"],
-            ["results\\IRDST_real_test\\det_tophat.mp4、det_mpcm.mp4", "基线的检测视频（前 400 帧，红框检测、绿框真值）", "对比展示"],
-            ["results\\IRSTD-1K_test\\ 等 3 个补充数据集目录", "补充数据集的基线与检测视频", "报告“泛化性”小节"],
-            ["results\\compare\\compare_metrics.csv", "600 帧上基线 vs 改进的对比表", "答辩现场跑任务 6 的结果"],
-            ["results\\basicirstd_rdian\\detection_3000.mp4", "★ RDIAN 深度模型的 3000 帧检测视频", "深度对比、统一界面默认视频"],
-            ["results\\fusion\\summary.csv", "★ TRV 免训练复核实验：RDIAN 与 +TRV 的目标级指标", "讲“深度支线的原创改进”时用"],
-            ["results\\report_figures_deep\\", "训练曲线、方法对比、工作点曲线、融合效果图", "PPT / 报告插图"],
+            ["classic\\results\\improved_full\\detection_3000.mp4", "★ 3000 帧检测视频（红框=检测，绿框=真值）", "交作业、答辩演示"],
+            ["classic\\results\\improved_full\\summary.csv", "改进算法 test 全量 8,130 帧汇总：Pd 0.904 / Fa 0.145 / F1 0.399 / 目标级 0.958", "写报告数字引用"],
+            ["classic\\results\\improved_full\\per_frame_metrics.csv", "test 每帧的指标明细", "画曲线、找失败样例"],
+                        ["classic\\results\\ablation\\ablation_metrics.csv", "★ 消融实验：A/B/C/D 四个变体的指标", "答辩被问“改进点有没有用”时用"],
+            ["classic\\results\\IRDST_real_test\\metrics.csv", "基线 Top-hat / MPCM 的 test 全量指标", "和改进行对比"],
+            ["classic\\results\\IRDST_real_test\\det_tophat.mp4、det_mpcm.mp4", "基线的检测视频（前 400 帧，红框检测、绿框真值）", "对比展示"],
+            ["classic\\results\\IRSTD-1K_test\\ 等 3 个补充数据集目录", "补充数据集的基线与检测视频", "报告“泛化性”小节"],
+            ["classic\\results\\compare\\compare_metrics.csv", "600 帧上基线 vs 改进的对比表", "答辩现场跑任务 6 的结果"],
+            ["shared\\results\\basicirstd_rdian\\detection_3000.mp4", "★ RDIAN 深度模型的 3000 帧检测视频", "深度对比、统一界面默认视频"],
+            ["shared\\results\\fusion\\summary.csv", "★ TRV 免训练复核实验：RDIAN 与 +TRV 的目标级指标", "讲“深度支线的原创改进”时用"],
+            ["shared\\results\\report_figures_deep\\", "训练曲线、方法对比、工作点曲线、融合效果图", "PPT / 报告插图"],
         ],
         widths=[5.5, 7.0, 2.8],
         font_size=8.5,
@@ -385,12 +385,12 @@ def build():
         doc,
         ["课程知识点", "在项目中的体现", "演示图"],
         [
-            ["灰度空间 / 图像增强", "红外灰度图处理、直方图均衡", "results\\course_points\\01_gray.png"],
-            ["频域空间", "傅里叶频谱 + 频域高通滤波验证小目标高频特性", "results\\course_points\\02_frequency.png"],
-            ["形态学滤波", "Top-hat（开运算估计背景），改进算法核心组件", "results\\course_points\\03_morphology.png"],
-            ["边缘检测", "Sobel / Laplacian 对比，说明弱小目标无边缘、不适用", "results\\course_points\\04_edge.png"],
-            ["图像分割", "Otsu / 自适应阈值 + 连通域分析", "results\\course_points\\05_segmentation.png"],
-            ["图像特征描述", "候选目标面积/峰值/对比度特征与自适应筛选", "results\\course_points\\06_features.png"],
+            ["灰度空间 / 图像增强", "红外灰度图处理、直方图均衡", "classic\\results\\course_points\\01_gray.png"],
+            ["频域空间", "傅里叶频谱 + 频域高通滤波验证小目标高频特性", "classic\\results\\course_points\\02_frequency.png"],
+            ["形态学滤波", "Top-hat（开运算估计背景），改进算法核心组件", "classic\\results\\course_points\\03_morphology.png"],
+            ["边缘检测", "Sobel / Laplacian 对比，说明弱小目标无边缘、不适用", "classic\\results\\course_points\\04_edge.png"],
+            ["图像分割", "Otsu / 自适应阈值 + 连通域分析", "classic\\results\\course_points\\05_segmentation.png"],
+            ["图像特征描述", "候选目标面积/峰值/对比度特征与自适应筛选", "classic\\results\\course_points\\06_features.png"],
         ],
         widths=[4.0, 8.5, 3.0],
     )
@@ -415,8 +415,8 @@ def build():
          "会覆盖同名文件（比如再跑任务 11 会重新生成 detection_3000.mp4），但参数和输入没变的话结果一样，不用担心。"),
         ("Q5：为什么以传统方法为主线？深度学习做了什么？",
          "显卡是 RTX 3050 4GB，跑不了大规模网络；传统方法不需要训练数据、CPU 可跑、可解释性强，"
-         "而且通过消融实验证明了改进有效。为界定能力边界，我们另用 BasicIRSTD 训练了 RDIAN 作对照"
-         "（目标级 F1 0.842），并提出免训练的 TRV 复核把 F1 提到 0.863，见 BasicIRSTD/ 与报告 4.11、4.12 节。"),
+         "而且通过消融实验证明了改进有效。为界定能力边界，我们另用 deep/ 分支训练了 RDIAN 作对照"
+         "（目标级 F1 0.842），并提出免训练的 TRV 复核把 F1 提到 0.863，见 deep/ 与报告 4.11、4.12 节。"),
         ("Q6：数据在哪里？我能删吗？",
          "数据在 data\\ 文件夹（IRDST_real 等，约 5GB）。删了就不能重跑实验，但已经生成的结果不受影响。"
          "如果磁盘紧张，删了以后要重跑得重新下载。"),
@@ -429,7 +429,7 @@ def build():
          "也不依赖固定数量。两者都不需要人工调参，最终配置在 8,130 帧测试集上目标级 Pd 0.958。"),
         ("Q9：老师问“你的创新点是什么”怎么答？",
          "① 多尺度 MPCM 与 Top-hat 响应融合，兼顾小目标增强和边缘抑制；② 局部归一化（CFAR 思路）压背景杂波；"
-         "③ 自适应候选筛选把虚警压到基线的约 1/13。每一条都有消融数据支撑（见 results\\ablation\\）。"),
+         "③ 自适应候选筛选把虚警压到基线的约 1/13。每一条都有消融数据支撑（见 classic\\results\\ablation\\）。"),
     ]
     for q, a in qas:
         add_para(doc, q, bold=True)
@@ -438,9 +438,9 @@ def build():
     # ===== 十、检查清单 =====
     doc.add_heading("十、答辩前检查清单", level=1)
     checklist = [
-        "视频 results\\improved_full\\detection_3000.mp4 能正常播放（3000 帧、10 秒一帧不卡）",
-        "能打开 results\\improved_full\\summary.csv 并说清 Pd/Fa/F1/目标级 Pd 的含义",
-        "能打开 results\\ablation\\ablation_metrics.csv 并讲清 A→D 每一步的作用",
+        "视频 classic\\results\\improved_full\\detection_3000.mp4 能正常播放（3000 帧、10 秒一帧不卡）",
+        "能打开 classic\\results\\improved_full\\summary.csv 并说清 Pd/Fa/F1/目标级 Pd 的含义",
+        "能打开 classic\\results\\ablation\\ablation_metrics.csv 并讲清 A→D 每一步的作用",
         "能讲清改进算法的四个步骤（MPCM → Top-hat 融合 → 局部归一化 → 自适应筛选）",
         "能现场跑任务 6 演示（约 2 分钟，提前试一次确保不报错）",
         "能打开统一 GUI（任务 16）并演示四方法切换、传统 K 工作点、视频播放",
@@ -456,18 +456,18 @@ def build():
 
     # ===== 附录 =====
     doc.add_heading("附录一：命令速查表", level=1)
-    add_para(doc, "以下命令在项目根目录 D:\\course-design\\ir_small_target 的终端里执行（VS Code 默认就在这个目录）。")
+    add_para(doc, "以下命令在项目根目录 D:\\course-design\\ir_small_target 的终端里执行（VS Code 默认就在这个目录）；cd classic / cd deep 用于切换工作目录。")
     cmds = [
-        ("演示：基线 vs 改进 600 帧对比", "& 'D:\\sdxx\\anaconda3\\python.exe' scripts\\eval_improved.py --frames 600"),
-        ("重新算全量指标（test 8,130 帧）", "& 'D:\\sdxx\\anaconda3\\python.exe' scripts\\eval_full_mp.py --workers 8"),
-        ("重新生成 3000 帧视频", "& 'D:\\sdxx\\anaconda3\\python.exe' scripts\\make_3000_video.py --frames 3000"),
-        ("消融实验", "& 'D:\\sdxx\\anaconda3\\python.exe' scripts\\ablation.py --frames 600"),
-        ("参数扫描（已归档）", "& 'D:\\sdxx\\anaconda3\\python.exe' scripts\\_archive\\tune_v2.py --frames 100"),
-        ("打开传统 GUI（3 方法）", "& 'D:\\sdxx\\anaconda3\\python.exe' gui.py"),
-        ("打开统一 GUI（4 方法，答辩用）", "cd BasicIRSTD; & 'D:\\sdxx\\anaconda3\\python.exe' gui.py"),
-        ("深度模型测试（需 GPU）", "cd BasicIRSTD; & 'D:\\sdxx\\anaconda3\\python.exe' test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar"),
-        ("生成课程知识点演示图", "& 'D:\\sdxx\\anaconda3\\python.exe' scripts\\course_points_demo.py"),
-        ("合成数据自检", "& 'D:\\sdxx\\anaconda3\\python.exe' demo_synthetic.py"),
+        ("演示：基线 vs 改进 600 帧对比", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\eval_improved.py --frames 600"),
+        ("重新算全量指标（test 8,130 帧）", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\eval_full_mp.py --workers 8"),
+        ("重新生成 3000 帧视频", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\make_3000_video.py --frames 3000"),
+        ("消融实验", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\ablation.py --frames 600"),
+        ("参数扫描（已归档）", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\_archive\\tune_v2.py --frames 100"),
+        ("打开传统 GUI（3 方法）", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' gui.py"),
+        ("打开统一 GUI（4 方法，答辩用）", "cd deep; & 'D:\\sdxx\\anaconda3\\python.exe' gui.py"),
+        ("深度模型测试（需 GPU）", "cd deep; & 'D:\\sdxx\\anaconda3\\python.exe' test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar"),
+        ("生成课程知识点演示图", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\course_points_demo.py"),
+        ("合成数据自检", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' demo_synthetic.py"),
     ]
     for title, cmd in cmds:
         add_para(doc, title, bold=True, space_after=2)

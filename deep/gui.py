@@ -45,10 +45,10 @@ IMG_EXTS = {'.png', '.bmp', '.jpg', '.jpeg', '.tif'}
 PIX_THRESHOLD = 0.5
 
 # 传统方法源码目录（与深度模型共用同一界面，便于现场对比）
-# 本项目现在位于 ir_small_target/BasicIRSTD 下，传统源码在同级 ../src；保留绝对路径作为兜底
+# 传统方法源码在项目根的 classic/src；保留绝对路径仅作兜底
 _TRAD_CANDIDATES = [
-    ROOT.parent / 'src',
-    Path(r'D:\course-design\ir_small_target\src'),
+    ROOT.parent / 'classic' / 'src',
+    Path(r'D:\course-design\ir_small_target\classic\src'),
 ]
 TRAD_SRC = next((p for p in _TRAD_CANDIDATES if p.exists()), _TRAD_CANDIDATES[-1])
 TRAD_METHODS = {
@@ -106,7 +106,7 @@ def load_traditional():
 
 def default_video():
     """优先使用本项目的深度检测视频，其次用传统项目的检测视频。"""
-    cands = [ROOT / 'results' / 'basicirstd_rdian' / 'detection_3000.mp4',
+    cands = [ROOT.parent / 'shared' / 'results' / 'basicirstd_rdian' / 'detection_3000.mp4',
              TRAD_SRC.parent / 'results' / 'improved_full' / 'detection_3000.mp4']
     for p in cands:
         if p.exists():

@@ -7,11 +7,12 @@ venv/
 
 # 数据集 / 权重 / 训练日志 / 生成结果（体积大，不入库）
 data/
-BasicIRSTD/datasets/
-BasicIRSTD/log/
-results/
-BasicIRSTD/results/
-BasicIRSTD/results_rdian15/
+deep/datasets/
+deep/log/
+deep/results/
+deep/results_rdian15/
+classic/results/
+shared/results/
 *.pth
 *.pth.tar
 *.onnx

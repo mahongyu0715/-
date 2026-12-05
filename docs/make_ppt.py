@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """生成图文并茂的课程设计答辩 PPT（24 页，红外弱小目标检测 第 2 题）。
 
-配图来自 results/report_figures_deep/（由 scripts/make_ppt_assets.py 与
-scripts/make_deep_figures.py 生成），指标为实测结果。
+配图来自 shared/results/report_figures_deep/（由 classic/scripts/make_ppt_assets.py 与
+shared/scripts/make_deep_figures.py 生成），指标为实测结果。
 
 用法：
     python docs/make_ppt_v2.py
@@ -20,7 +20,7 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Emu, Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
-FIG = ROOT / 'results' / 'report_figures_deep'
+FIG = ROOT / 'shared' / 'results' / 'report_figures_deep'
 OUT = ROOT / 'docs' / '课程设计答辩_红外弱小目标检测.pptx'
 
 DARK = RGBColor(0x1F, 0x4E, 0x79)
@@ -182,9 +182,9 @@ def load_metrics():
     def one(p):
         return pd.read_csv(p).iloc[0] if p.exists() else None
     return {
-        'trad': one(ROOT / 'results' / 'improved_full' / 'summary.csv'),
-        'ep15': one(ROOT / 'results' / 'basicirstd_rdian_epoch15' / 'summary.csv'),
-        'ep40': one(ROOT / 'results' / 'basicirstd_rdian' / 'summary.csv'),
+        'trad': one(ROOT / 'classic' / 'results' / 'improved_full' / 'summary.csv'),
+        'ep15': one(ROOT / 'shared' / 'results' / 'basicirstd_rdian_epoch15' / 'summary.csv'),
+        'ep40': one(ROOT / 'shared' / 'results' / 'basicirstd_rdian' / 'summary.csv'),
     }
 
 
@@ -204,9 +204,9 @@ def extract_frame(video: Path, out: Path, frame_no=120):
 
 def refresh_demo_frames():
     """重建 PPT 前刷新两段视频的演示帧。"""
-    extract_frame(ROOT / 'results' / 'improved_full' / 'detection_3000.mp4',
+    extract_frame(ROOT / 'classic' / 'results' / 'improved_full' / 'detection_3000.mp4',
                   FIG / 'demo_frame_trad.png', frame_no=120)
-    extract_frame(ROOT / 'results' / 'basicirstd_rdian' / 'detection_3000.mp4',
+    extract_frame(ROOT / 'shared' / 'results' / 'basicirstd_rdian' / 'detection_3000.mp4',
                   FIG / 'demo_frame_rdian.png', frame_no=120)
 
 
@@ -301,12 +301,12 @@ def slide_requirement(prs, trad):
     head(s, '任务要求与本组完成情况', '题目 2：针对弱小目标（<9×9）检测设计算法模型，提出改进策略')
     table(s, [
         ['题目要求', '本组完成情况', '对应材料'],
-        ['设计弱小目标检测算法模型', '改进算法 V2：多尺度 MPCM + Top-hat 融合 + CFAR 归一化 + 自适应筛选', 'src/improved.py'],
+        ['设计弱小目标检测算法模型', '改进算法 V2：多尺度 MPCM + Top-hat 融合 + CFAR 归一化 + 自适应筛选', 'classic/src/improved.py'],
         ['提出改进策略', '6 项改进，每项均有动机说明与消融实验支撑', 'docs/改进说明.md'],
         ['在 IRDST 数据集上测试', 'IRDST 真实子集全量：训练 32,523 帧 / 测试 8,130 帧', 'data/IRDST_real'],
         ['给出定量评价结果', '像素级 Pd/Fa/F1 + 目标级 Pd/F1 + mIoU，含基线与消融', 'results/*/summary.csv'],
         ['≥3000 张检测结果（视频）', '检测视频 3000 帧 / 10 fps / 5 分钟（红框检测、绿圈真值）', 'detection_3000.mp4'],
-        ['（加分）深度学习对比', 'RDIAN 在 4GB 显存下训练 40 轮，统一口径对比 + 工作点分析', 'results/basicirstd_rdian'],
+        ['（加分）深度学习对比', 'RDIAN 在 4GB 显存下训练 40 轮，统一口径对比 + 工作点分析', 'shared/results/basicirstd_rdian'],
     ], Inches(0.65), Inches(1.6), W - Inches(1.3), Inches(3.7),
         col_widths=[3.0, 6.4, 3.0], font_size=12, highlight=(2, 5))
     kpi(s, [('6', '项改进（P1–P6）', ACCENT), ('8,130', '帧全量测试', GREEN),
@@ -514,7 +514,7 @@ def slide_setup(prs):
         ['数据', 'IRDST 真实子集：训练 32,523 帧 / 测试 8,130 帧（720×480，不缩放）'],
         ['改进 V2 参数', 'scales=(1,2,3,5)、win=31、k=3.0、α=0.6、topk=50、面积 ≤200 px'],
         ['运行环境', 'Python 3.13 + OpenCV（CPU，i5-11400H），单帧 60~100 ms'],
-        ['深度对比', 'RDIAN（BasicIRSTD 实现），torch 2.7 + CUDA 12.6，RTX 3050 4GB'],
+        ['深度对比', 'RDIAN（deep/ 分支，源自 BasicIRSTD），torch 2.7 + CUDA 12.6，RTX 3050 4GB'],
         ['深度训练策略', 'bf16 混合精度、batch 16、Adagrad lr=0.005、40 epochs、GPU 锁频 1200MHz'],
         ['可复现性', '固定随机种子；所有方法用同一评估脚本计算指标；脚本与中间结果全部保留'],
     ], Inches(0.65), Inches(1.55), W - Inches(1.3), Inches(3.4),
@@ -604,9 +604,9 @@ def slide_video(prs):
 
     table(s, [
         ['交付物', '内容'],
-        ['检测视频', 'results/improved_full/detection_3000.mp4：3000 帧 / 10 fps / 5 分钟'],
-        ['深度视频', 'results/basicirstd_rdian/detection_3000.mp4：同样 3000 帧'],
-        ['交互演示', 'BasicIRSTD/gui.py：RDIAN 与 改进V2/MPCM/Top-hat 四方法同窗切换，内置视频播放'],
+        ['检测视频', 'classic/results/improved_full/detection_3000.mp4：3000 帧 / 10 fps / 5 分钟'],
+        ['深度视频', 'shared/results/basicirstd_rdian/detection_3000.mp4：同样 3000 帧'],
+        ['交互演示', 'deep/gui.py：RDIAN 与 改进V2/MPCM/Top-hat 四方法同窗切换，内置视频播放'],
     ], Inches(0.65), Inches(5.75), W - Inches(1.3), Inches(1.3),
         col_widths=[1.8, 9.2], font_size=11.5)
     notes(s, '现场播放 10~15 秒视频片段；如有需要可现场打开 GUI 演示。')
@@ -765,7 +765,7 @@ def slide_team(prs):
 
     bullets(s, [
         '交付清单：',
-        ('代码：src/（算法）、scripts/（实验与图表）、gui.py（演示）、BasicIRSTD（深度对比）', 1),
+        ('代码：classic/（算法/脚本/传统 GUI）、deep/（RDIAN 深度）、shared/（联合实验）', 1),
         ('结果：3000 帧检测视频 ×2、指标 CSV、消融与工作点曲线、6 张场景图', 1),
         ('文档：课程设计报告、答辩 PPT（24 页）、文献调研、改进说明', 1),
     ], top=Inches(4.4), height=Inches(1.8), size=13.5, spacing=6)

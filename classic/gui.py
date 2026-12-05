@@ -109,10 +109,10 @@ class App:
 
     # ---------- 数据加载 ----------
     def _load_default(self):
-        default_dir = ROOT / "data" / "IRDST_real" / "images" / "test"
+        default_dir = ROOT.parent / "data" / "IRDST_real" / "images" / "test"
         if default_dir.exists():
             self.frames = sorted([p for p in default_dir.iterdir() if p.suffix.lower() in IMG_EXTS])
-            self.mask_dir = ROOT / "data" / "IRDST_real" / "masks" / "test"
+            self.mask_dir = ROOT.parent / "data" / "IRDST_real" / "masks" / "test"
             self.frame_idx = 0
             self.status_var.set(f"已加载 IRDST 测试序列（{len(self.frames)} 帧），点击“检测”或“播放”查看")
             self.show_current()

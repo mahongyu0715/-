@@ -24,7 +24,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(r"D:\course-design\ir_small_target")
 FIG = ROOT / "docs" / "report_figures"
-CP = ROOT / "results" / "course_points"
+CP = ROOT / "classic" / "results" / "course_points"
 OUT = ROOT / "docs" / "课程设计报告_红外弱小目标检测.docx"
 
 CN_FONT = "宋体"
@@ -529,7 +529,7 @@ def build():
          "3.14×10⁻³，无法达到 D 的工作点；在 Fa=0.143×10⁻³ 上达到目标级 Pd 0.954 的只有改进算法。")
     heading(doc, "4.6 阈值敏感性与 ROC 分析", 2)
     para(doc,
-         "本节为测试集前 600 帧上的阈值扫描结果（由 scripts/make_roc.py 生成），与表 2 全量 8,130 帧"
+         "本节为测试集前 600 帧上的阈值扫描结果（由 classic/scripts/make_roc.py 生成），与表 2 全量 8,130 帧"
          "的最终指标存在小幅差异，属正常现象。扫描范围：Top-hat 与 MPCM 为 k∈[2.0,5.5]，"
          "改进 V2 为 k∈[1.5,5.0]（alpha=0.6 固定），消融 A 为 k∈[3.0,7.5]；"
          "阈值分割方式与表 2 一致（自适应阈值 + 候选占比上限 0.2%）。曲线见图 7。")
@@ -794,22 +794,22 @@ def build():
 
     # ===== 附录 B 复现 =====
     heading(doc, "附录 B  复现方式", 1)
-    para(doc, "在项目根目录（ir_small_target）下执行以下命令，也可在 VS Code 中通过任务运行。"
+    para(doc, "在项目根目录（ir_small_target）下执行以下命令（按前缀切换 classic / deep / shared），也可在 VS Code 中通过任务运行。"
               "环境依赖：Windows 11、Python 3.13、OpenCV 5.0、numpy 2.3（传统方法纯 CPU 即可）；"
-              "深度学习对比另需 PyTorch 2.7 + CUDA（4GB 显存），命令需在 BasicIRSTD 子目录中执行。")
+              "深度学习对比另需 PyTorch 2.7 + CUDA（4GB 显存），深度命令需在 deep 子目录中执行。")
     cmds = [
-        ("基线对比（600 帧快速验证）", "python scripts\\eval_improved.py --frames 600"),
-        ("全量指标（8,130 帧）", "python scripts\\eval_full_mp.py --workers 8 --k 3.0 --topk 50 --alpha 0.6"),
-        ("生成 3,000 帧检测视频", "python scripts\\make_3000_video.py --frames 3000 --k 3.0 --topk 50 --alpha 0.6 --display-topk 3"),
-        ("工作点扫描（K=1/2/3/5）", "python scripts\\eval_full_mp.py --workers 8 --topk 3"),
-        ("消融实验", "python scripts\\ablation.py --frames 600"),
-        ("基线多进程评估（8,130 帧）", "python scripts\\eval_baseline_mp.py --workers 8"),
-        ("ROC 阈值扫描（600 帧）", "python scripts\\make_roc.py --frames 600 --workers 8"),
-        ("TRV 复核实验（8,130 帧）", "python scripts\\fusion_experiment.py --workers 8 --out results\\fusion"),
-        ("深度模型训练（需 GPU）", "cd BasicIRSTD; python train.py --model_names RDIAN --dataset_names IRDST-real --batchSize 16 --nEpochs 40 --optimizer_name Adagrad --lr 0.005"),
-        ("深度模型测试（需 GPU）", "cd BasicIRSTD; python test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar"),
-        ("演示 GUI（传统 3 方法）", "python gui.py"),
-        ("演示 GUI（4 方法统一界面，答辩用）", "cd BasicIRSTD; python gui.py"),
+        ("基线对比（600 帧快速验证）", "cd classic; python scripts\\eval_improved.py --frames 600"),
+        ("全量指标（8,130 帧）", "cd classic; python scripts\\eval_full_mp.py --workers 8 --k 3.0 --topk 50 --alpha 0.6"),
+        ("生成 3,000 帧检测视频", "cd classic; python scripts\\make_3000_video.py --frames 3000 --k 3.0 --topk 50 --alpha 0.6 --display-topk 3"),
+        ("工作点扫描（K=1/2/3/5）", "cd classic; python scripts\\eval_full_mp.py --workers 8 --topk 3"),
+        ("消融实验", "cd classic; python scripts\\ablation.py --frames 600"),
+        ("基线多进程评估（8,130 帧）", "cd classic; python scripts\\eval_baseline_mp.py --workers 8"),
+        ("ROC 阈值扫描（600 帧）", "cd classic; python scripts\\make_roc.py --frames 600 --workers 8"),
+        ("TRV 复核实验（8,130 帧）", "cd shared; python scripts\\fusion_experiment.py --workers 8 --out results\\fusion"),
+        ("深度模型训练（需 GPU）", "cd deep; python train.py --model_names RDIAN --dataset_names IRDST-real --batchSize 16 --nEpochs 40 --optimizer_name Adagrad --lr 0.005"),
+        ("深度模型测试（需 GPU）", "cd deep; python test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar"),
+        ("演示 GUI（传统 3 方法）", "cd classic; python gui.py"),
+        ("演示 GUI（4 方法统一界面，答辩用）", "cd deep; python gui.py"),
     ]
     for name, cmd in cmds:
         p = doc.add_paragraph()
@@ -825,14 +825,13 @@ def build():
     # ===== 附录 C 核心代码 =====
     heading(doc, "附录 C  核心代码", 1)
     para(doc,
-         "以下给出核心算法的 Python 实现（OpenCV/numpy）。完整项目代码见项目根目录下的 src/、scripts/、"
-         "gui.py（传统方法 GUI），以及 BasicIRSTD/（深度对比分支：RDIAN 推理、4 方法统一 GUI、"
-         "训练与测试脚本）。")
+         "以下给出核心算法的 Python 实现（OpenCV/numpy）。完整项目代码见 classic/（src、scripts、gui.py）、"
+         "deep/（深度方法：RDIAN 推理、4 方法统一 GUI、训练与测试脚本）与 shared/（TRV 复核等联合实验）。")
     code_files = [
-        ("C.1 src/improved.py（改进算法核心）", ROOT / "src" / "improved.py"),
-        ("C.2 src/algorithms.py（基线方法）", ROOT / "src" / "algorithms.py"),
-        ("C.3 src/metrics.py（评价指标）", ROOT / "src" / "metrics.py"),
-        ("C.4 src/video.py（检测结果可视化）", ROOT / "src" / "video.py"),
+        ("C.1 classic/src/improved.py（改进算法核心）", ROOT / "classic" / "src" / "improved.py"),
+        ("C.2 classic/src/algorithms.py（基线方法）", ROOT / "classic" / "src" / "algorithms.py"),
+        ("C.3 classic/src/metrics.py（评价指标）", ROOT / "classic" / "src" / "metrics.py"),
+        ("C.4 classic/src/video.py（检测结果可视化）", ROOT / "classic" / "src" / "video.py"),
     ]
     for title, path in code_files:
         heading(doc, title, 2)

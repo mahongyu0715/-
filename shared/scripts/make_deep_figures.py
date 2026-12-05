@@ -2,14 +2,14 @@
 """生成深度学习对比实验的图表（报告/PPT 用）。
 
 数据来源：
-- 训练日志：BasicIRSTD/log/IRDST-real_RDIAN_*.txt（每 epoch loss + 每 5 epoch 的 800 帧快速评测）
-- 统一口径指标：results/basicirstd_rdian/summary.csv（epoch40）
-                results/basicirstd_rdian_epoch15/summary.csv（epoch15）
-                results/improved_full/summary.csv（改进 V2）
-                results/compare/compare_metrics.csv（Top-hat / MPCM）
+- 训练日志：deep/log/IRDST-real_RDIAN_*.txt（每 epoch loss + 每 5 epoch 的 800 帧快速评测）
+- 统一口径指标：shared/results/basicirstd_rdian/summary.csv（epoch40）
+                shared/results/basicirstd_rdian_epoch15/summary.csv（epoch15）
+                classic/results/improved_full/summary.csv（改进 V2）
+                classic/results/compare/compare_metrics.csv（Top-hat / MPCM）
 
-用法：
-    python scripts/make_deep_figures.py
+用法（在 shared 目录下运行）：
+    cd shared; python scripts/make_deep_figures.py
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ matplotlib.rcParams['axes.unicode_minus'] = False
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'results' / 'report_figures_deep'
-BIRSTD_LOG = ROOT / 'BasicIRSTD' / 'log'
+BIRSTD_LOG = ROOT.parent / 'deep' / 'log'
 
 C_TRAD = '#4C78A8'
 C_DEEP = '#E45756'
@@ -93,7 +93,7 @@ def fig_loss(df_loss: pd.DataFrame, df_eval: pd.DataFrame) -> None:
 def load_summaries() -> pd.DataFrame:
     rows = []
 
-    cmp_csv = ROOT / 'results' / 'compare' / 'compare_metrics.csv'
+    cmp_csv = ROOT.parent / 'classic' / 'results' / 'compare' / 'compare_metrics.csv'
     if cmp_csv.exists():
         df = pd.read_csv(cmp_csv)
         name_map = {'tophat': 'Top-hat', 'mpcm': 'MPCM',
@@ -104,7 +104,7 @@ def load_summaries() -> pd.DataFrame:
                              'Fa_1e-3': r['Fa_1e-3'], 'F1': r['F1_pixel'] if 'F1_pixel' in r else np.nan,
                              'Pd_target': r['Pd_target'], 'F1_target': np.nan, 'frames': int(r['frames'])})
 
-    for csv, label in [(ROOT / 'results' / 'improved_full' / 'summary.csv', '改进 V2(全量)'),
+    for csv, label in [(ROOT.parent / 'classic' / 'results' / 'improved_full' / 'summary.csv', '改进 V2(全量)'),
                        (ROOT / 'results' / 'basicirstd_rdian_epoch15' / 'summary.csv', 'RDIAN (ep15)'),
                        (ROOT / 'results' / 'basicirstd_rdian' / 'summary.csv', 'RDIAN (ep40)')]:
         if csv.exists():
@@ -195,7 +195,7 @@ def fig_operating_curve() -> None:
     import glob
 
     data = []
-    for p in glob.glob(str(ROOT / 'results' / 'topk_sweep' / '*' / 'summary.csv')):
+    for p in glob.glob(str(ROOT.parent / 'classic' / 'results' / 'topk_sweep' / '*' / 'summary.csv')):
         r = next(csv.DictReader(open(p, encoding='utf-8-sig')))
         k = int(Path(p).parent.name.replace('topk', ''))
         data.append((k, float(r['Pd_target']), float(r['F1_target'])))
@@ -230,7 +230,7 @@ def fig_operating_curve() -> None:
 
 def fig_baseline_compare() -> None:
     """基线 vs 改进 V2（600 帧子集，同一口径）。"""
-    csv = ROOT / 'results' / 'compare' / 'compare_metrics.csv'
+    csv = ROOT.parent / 'classic' / 'results' / 'compare' / 'compare_metrics.csv'
     if not csv.exists():
         return
     df = pd.read_csv(csv)

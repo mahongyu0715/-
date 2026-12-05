@@ -1,4 +1,10 @@
-# BasicIRSTD
+# BasicIRSTD（深度分支：RDIAN）
+
+> **本项目中的位置**：深度方法分支，位于 `ir_small_target/deep/`，源自开源工具箱 BasicIRSTD。
+> - 所有入口脚本需在**本目录**下运行（相对路径 `./datasets`、`./log`、`./results`）：`cd deep; python gui.py`
+> - `deep/datasets/` 与项目根的 `data/` 为**硬链接**（同一份实体文件），磁盘只占一份
+> - 传统方法源码在 `../classic/src`，统一 GUI 会以 `importlib` 从那里加载传统算法
+> - 联合实验（TRV 复核、统一掩码评估、对比配图）在 `../shared/scripts`
 
 **BasicIRSTD 是一个基于 PyTorch 的开源、易用的红外小目标检测（Infrared Small Target Detection, IRSTD）工具箱。
 本工具箱提供了一套简洁的训练/测试流程，并构建了一个用于全面评估现有方法性能的基准（Benchmark）。
@@ -195,7 +201,7 @@ BasicIRSTD 可以帮助研究者快速进入红外小目标检测领域，并促
   ```
 * **模型下拉框合并了两类方法，共 4 项（无需切换窗口）：**
   * **RDIAN**：深度模型，自动匹配 `log/<dataset>/RDIAN_<epoch>.pth.tar`，二值化阈值固定 0.5（与 `test.py` 默认口径一致）；
-  * **改进 V2（传统）**、**MPCM（传统）**、**Top-hat（传统）**：调用同级目录 `../src`（即 `D:\course-design\ir_small_target\src`）下的传统算法（纯 CPU），
+  * **改进 V2（传统）**、**MPCM（传统）**、**Top-hat（传统）**：调用同级目录 `../classic/src`（即 `D:\course-design\ir_small_target\classic\src`）下的传统算法（纯 CPU），
     其中「传统 K」（1~50）控制改进 V2 每帧保留的候选数，可直接演示召回–精度工作点。
 * **界面功能：打开单张图片或整个序列文件夹、逐帧浏览/自动播放、内置视频播放（选择视频 / 播放–暂停 / ↩ 返回图像），状态栏显示目标级 PD、像素级 FA、mIoU、运行时设备（CPU/cuda）与耗时。**
 * **预处理与 `dataset.py` 完全一致（PIL `I` 模式 + 数据集归一化 + 32 像素对齐 padding），指标直接复用 `metrics.py`，因此数值与 `test.py` 一致。**

@@ -27,7 +27,7 @@ from algorithms import mpcm_saliency, top_hat_response  # noqa: E402
 from improved import detect_improved, local_normalize  # noqa: E402
 from video import annotate_frame  # noqa: E402
 
-DATA = ROOT / 'data' / 'IRDST_real'
+DATA = ROOT.parent / 'data' / 'IRDST_real'
 OUT = ROOT / 'results' / 'report_figures_deep'
 OUT.mkdir(parents=True, exist_ok=True)
 

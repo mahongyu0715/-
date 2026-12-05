@@ -58,8 +58,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
 
-    img_dir = ROOT / "data" / "IRDST_real" / "images" / "test"
-    mask_dir = ROOT / "data" / "IRDST_real" / "masks" / "test"
+    img_dir = ROOT.parent / "data" / "IRDST_real" / "images" / "test"
+    mask_dir = ROOT.parent / "data" / "IRDST_real" / "masks" / "test"
     paths = sorted(p for p in img_dir.iterdir() if p.suffix.lower() == ".png")[: args.frames]
 
     for name, mode, param in VARIANTS:

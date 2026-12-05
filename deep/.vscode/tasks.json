@@ -1,0 +1,23 @@
+﻿{
+    "version":  "2.0.0",
+    "tasks":  [
+                  {
+                      "label":  "Train RDIAN on IRDST-real",
+                      "type":  "shell",
+                      "command":  "$env:KMP_DUPLICATE_LIB_OK=\u0027TRUE\u0027; python -u train.py --model_names RDIAN --dataset_names IRDST-real --batchSize 16 --threads 4 --nEpochs 100 --intervals 1 --optimizer_name Adagrad --lr 0.005",
+                      "isBackground":  false,
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}\\deep"
+                                  }
+                  },
+                  {
+                      "label":  "Train RDIAN 40ep (thermal-safe)",
+                      "type":  "shell",
+                      "command":  "$env:KMP_DUPLICATE_LIB_OK=\u0027TRUE\u0027; python -u train.py --model_names RDIAN --dataset_names IRDST-real --batchSize 16 --threads 4 --nEpochs 40 --intervals 1 --saveInterval 5 --evalFrames 800 --optimizer_name Adagrad --lr 0.005",
+                      "isBackground":  false,
+                      "options":  {
+                                      "cwd":  "${workspaceFolder}\\deep"
+                                  }
+                  }
+              ]
+}
