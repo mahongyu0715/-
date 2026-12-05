@@ -1,0 +1,4 @@
+# 第 2 题（红外弱小目标）传统方法所需依赖
+# 已装（D:\sdxx\anaconda3）：opencv 5.0.0, numpy 2.3.5
+opencv-python>=4.8
+numpy>=1.24

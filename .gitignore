@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 数据集 / 权重 / 训练日志 / 生成结果（体积大，不入库）
+data/
+BasicIRSTD/datasets/
+BasicIRSTD/log/
+results/
+BasicIRSTD/results/
+BasicIRSTD/results_rdian15/
+*.pth
+*.pth.tar
+*.onnx
+*.mp4
+*.avi
+*.zip
+
+# 缓存与系统文件
+.vscode/
+.DS_Store
+Thumbs.db
