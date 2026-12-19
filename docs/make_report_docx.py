@@ -224,8 +224,11 @@ def build():
         doc.add_paragraph()
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("题目名称：红外弱小目标检测（IRDST）")
-    set_run(r, CN_FONT, 22, False)
+    r = p.add_run("题目名称：")
+    set_run(r, CN_FONT, 18, False)
+    r = p.add_run("红外弱小目标检测及其多尺度融合改进算法")
+    set_run(r, CN_FONT, 18, False)
+    r.font.underline = True
     doc.add_paragraph()
     # 小组信息表（参考样式：组号 / 成员姓名）
     t = doc.add_table(rows=2, cols=2)
