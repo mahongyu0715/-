@@ -180,7 +180,9 @@
         "--topk",
         "50",
         "--alpha",
-        "0.6"
+        "0.6",
+        "--display-topk",
+        "3"
       ],
       "options": {
         "cwd": "${workspaceFolder}\\classic"

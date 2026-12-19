@@ -9,7 +9,7 @@
 
 - 阈值：响应 > 均值 + 3.0 × 标准差（低阈值保留弱目标）；
 - 自适应筛选：保留峰值 ≥ 60% 最高峰值的连通域（最多 50 个），目标多自动多留；
-- 全量测试集 8,130 帧：**目标级 Pd 0.9584、Fa 0.145×10⁻³、F1 0.3992**。
+- 全量测试集 8,130 帧：**目标级 Pd 0.9584、Fa 0.145×10⁻³、像素级 F1 0.3992、目标级 F1 0.5151**。
 - 这是**高召回工作点**；若需要更高 F1，可按「召回–精度工作点分析」一节限制每帧候选数。
 
 ## 项目结构
@@ -36,7 +36,7 @@ ir_small_target/
 │  ├─ train.py / test.py / inference.py / evaluate.py / cal_params.py
 │  ├─ net.py / model/ / dataset.py / utils.py / loss.py / metrics.py
 │  ├─ datasets/          # 与 ../data 为硬链接（同一份实体）
-│  ├─ log/               # 训练权重（RDIAN_40.pth.tar）与训练日志
+│  ├─ log/               # 训练权重（RDIAN_40.pth.tar）与训练日志（未随交付提供）
 │  ├─ results/           # 深度模型预测掩码
 │  └─ README.md          # 深度分支说明
 ├─ shared/                    # 联合实验（同时用到 classic 与 deep）
@@ -106,7 +106,7 @@ VS Code 里 `Ctrl+Shift+B` 可选任务运行（`.vscode/tasks.json`，16 个任
 | MPCM（基线） | 0.754 | 1.92 | 0.021 | 0.940 | 0.010 |
 | **改进 V2（最终配置）** | **0.904** | **0.145** | **0.399** | **0.958** | **0.515** |
 
-改进相对 MPCM：目标级 Pd +1.8 个百分点，Fa 降低约 13.3 倍，F1 从 0.021 提升到 0.399（约 19 倍）。
+改进相对 MPCM：目标级 Pd +1.8 个百分点，Fa 降低约 13.3 倍，像素级 F1 从 0.021 提升到 0.399（约 19 倍）。
 
 ### 配置对比（8,130 帧全量，实验记录）
 
@@ -248,7 +248,7 @@ cd classic; python scripts\make_3000_video.py --frames 3000 --display-topk 5   #
 - **代码**：`classic/`（算法 + 评测/视频/消融/知识点脚本 + 传统 GUI）+ `deep/`（RDIAN 推理、4 方法统一 GUI、训练/测试脚本）
   + `shared/`（TRV 复核、深度掩码评估、对比配图）+ `docs/`（文档素材、报告插图与文档生成脚本）；
 - **交付成品**：`01_报告/`（课程设计报告）、`02_PPT/`（答辩 PPT）、`03_视频/`（改进 V2 与 RDIAN 两段 3000 帧检测视频）；
-- **结果**：`classic/results/improved_full/`（最终指标 + 3000 帧视频）、`classic/results/ablation/`（消融）、
+- **结果**（完整项目目录中保留，未随交付代码提供）：`classic/results/improved_full/`（最终指标 + 3000 帧视频）、`classic/results/ablation/`（消融）、
   `classic/results/course_points/`（6 张知识点图）、`classic/results/IRDST_real_test` 等（基线指标），`shared/results/`（深度指标、融合、对比图）；
 - **数据集**：`data/` 共 4.84GB（IRDST_real 4 万+帧、IRSTD-1K、NUAA-SIRST、NUDT-SIRST），
   未随交付代码目录提供，保存在完整项目目录中；

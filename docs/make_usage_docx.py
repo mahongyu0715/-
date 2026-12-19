@@ -131,12 +131,12 @@ def build():
         ["题目要求", "完成情况", "对应文件"],
         [
             ["针对弱目标（<9×9）设计算法模型", "完成：Top-hat / MPCM 两条基线 + 改进算法 V2", "classic\\src\\algorithms.py、classic\\src\\improved.py"],
-            ["提出改进策略", "完成：MPCM+Top-hat 融合 + 局部归一化 + 自适应候选筛选，并有消融实验", "classic\\src\\improved.py、classic\\results\\ablation\\"],
+            ["提出改进策略", "完成：MPCM+Top-hat 融合 + 局部归一化 + 自适应阈值 + 形态学/候选筛选（6 项改进），并有消融实验", "classic\\src\\improved.py、classic\\results\\ablation\\"],
             ["在 IRDST 数据集上测试", "完成：test 8,130 帧 + train 32,523 帧全量", "classic\\results\\improved_full\\"],
             ["给出定量评价结果", "完成：像素级 Pd/Fa/F1 + 目标级 Pd，含与基线对比", "classic\\results\\ 下各 metrics.csv"],
             ["不少于 3000 张图片检测结果（视频）", "完成：3,000 帧检测视频，10 fps", "classic\\results\\improved_full\\detection_3000.mp4"],
             ["完整代码", "完成：src 4 个模块 + scripts 11 个脚本 + deep 深度分支", "classic\\src\\、classic\\scripts\\、deep\\"],
-            ["（拓展）深度学习对比", "完成：RDIAN 训练与评估 + TRV 免训练复核（目标级 F1 0.863）", "deep\\、shared\\results\\fusion\\"],
+            ["（拓展）深度学习对比", "完成：RDIAN 训练与评估 + TRV 免训练复核（τ=5 时目标级 F1 0.863）", "deep\\、shared\\results\\fusion\\"],
             ["报告/PPT 材料（课程要求）", "提供了完整报告、答辩 PPT、讲稿手册与大纲", "交付文件夹 01_报告、02_PPT"],
         ],
         widths=[3.5, 7.0, 4.5],
@@ -155,7 +155,7 @@ def build():
     add_para(
         doc,
         "最终配置为“多尺度 MPCM（含 scale=1）+ Top-hat 融合 + 局部归一化 + 阈值 k=3.0 + 自适应筛选（alpha=0.6）”，"
-        "全量测试集目标级检出率 95.8%、误报率（Fa）0.145×10⁻³、F1 0.399；"
+        "全量测试集目标级检出率 95.8%、误报率（Fa）0.145×10⁻³、像素级 F1 0.399；"
         "相对 MPCM 虚警降低约 13.3 倍，且无需手动调参。",
     )
 
@@ -321,12 +321,12 @@ def build():
         doc,
         ["文件", "内容", "用途"],
         [
-            ["classic\\results\\improved_full\\detection_3000.mp4", "★ 3000 帧检测视频（红框=检测，绿框=真值）", "视频结果、答辩演示"],
+            ["classic\\results\\improved_full\\detection_3000.mp4", "★ 3000 帧检测视频（红框=检测，绿圈=真值）", "视频结果、答辩演示"],
             ["classic\\results\\improved_full\\summary.csv", "改进算法 test 全量 8,130 帧汇总：Pd 0.904 / Fa 0.145 / F1 0.399 / 目标级 0.958", "指标引用"],
             ["classic\\results\\improved_full\\per_frame_metrics.csv", "test 每帧的指标明细", "逐帧分析"],
             ["classic\\results\\ablation\\ablation_metrics.csv", "★ 消融实验：A/B/C/D 四个变体的指标", "消融分析"],
             ["classic\\results\\IRDST_real_test\\metrics.csv", "基线 Top-hat / MPCM 的 test 全量指标", "基线对比"],
-            ["classic\\results\\IRDST_real_test\\det_tophat.mp4、det_mpcm.mp4", "基线的检测视频（前 400 帧，红框检测、绿框真值）", "对比展示"],
+            ["classic\\results\\IRDST_real_test\\det_tophat.mp4、det_mpcm.mp4", "基线的检测视频（前 400 帧，红框检测、绿圈真值）", "对比展示"],
             ["classic\\results\\IRSTD-1K_test\\ 等 3 个补充数据集目录", "补充数据集的基线与检测视频", "泛化性分析"],
             ["classic\\results\\compare\\compare_metrics.csv", "600 帧上基线 vs 改进的对比表", "现场演示结果"],
             ["shared\\results\\basicirstd_rdian\\detection_3000.mp4", "★ RDIAN 深度模型的 3000 帧检测视频", "深度对比、统一界面默认视频"],
@@ -414,7 +414,7 @@ def build():
         ("Q5：为什么以传统方法为主线？深度学习分支的作用是什么？",
          "实验平台为 RTX 3050 4GB，难以完整训练大规模网络；传统方法无需训练数据、可在 CPU 上运行且可解释性强，"
          "并通过消融实验验证了改进的有效性。另在 deep/ 分支训练 RDIAN 作为对照"
-         "（目标级 F1 0.842），并提出免训练的 TRV 复核将 F1 提升至 0.863，见 deep/ 与报告 4.11、4.12 节。"),
+         "（目标级 F1 0.842），并提出免训练的 TRV 复核，在 τ=5 时将目标级 F1 提升至 0.863，见 deep/ 与报告 4.11、4.12 节。"),
         ("Q6：数据存放在哪里？是否可以删除？",
          "数据位于 data\\ 文件夹（IRDST_real 等，约 5GB）。删除后无法重跑实验，已有结果不受影响；"
          "重新运行实验需重新下载数据。"),

@@ -272,7 +272,7 @@ def build():
          "为对比传统方法与深度方法，本文在 4GB 显存条件下复现并训练深度基线 RDIAN"
          "（40 轮，约 6.6 小时），统一口径下其目标级 F1 为 0.842、虚警率 0.017×10⁻³，"
          "优于本文方法但需 4 万帧标注与 GPU 训练；在此基础上本文提出免训练的传统响应复核模块"
-         "（TRV），将 RDIAN 的目标级 F1 提升至 0.863、虚警降低 27%。"
+         "（TRV）：τ=5 时目标级 F1 提升至 0.863，τ=6 时虚警降低 27%。"
          "此外，本文给出 K=1~50 的召回–精度工作点曲线，展示了该方法可调的工作点范围。")
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(4)
@@ -504,8 +504,8 @@ def build():
     table(doc,
           ["变体", "目标级 Pd", "Fa（×10⁻³）", "F1"],
           [
-              ["A. MPCM + 全局阈值", "0.981", "3.14", "0.017"],
-              ["B. + 局部归一化", "0.997", "2.83", "0.008"],
+              ["A. MPCM + 全局阈值", "0.981", "3.14", "0.019"],
+              ["B. + 局部归一化", "0.997", "2.83", "0.010"],
               ["C. + Top-hat 融合", "0.976", "0.351", "0.145"],
               ["D. + 自适应筛选（完整）", "0.954", "0.143", "0.397"],
           ],
@@ -513,7 +513,7 @@ def build():
           caption="表 3  消融实验结果（600 帧）")
     figure(doc, FIG / "fig6_ablation.png", "图 6  消融实验：逐步加入改进组件", 14.5)
     para(doc,
-         "消融结果表明：Top-hat 融合是降低虚警的关键，使 Fa 从 2.83×10⁻³ 降至 0.351×10⁻³，"
+         "消融结果表明：Top-hat 融合是降低虚警的关键，使 Fa 从 2.83×10⁻³ 量级降至 0.351×10⁻³，"
          "约降低 8 倍；自适应筛选在此基础上进一步压低虚警并提升 F1。单独使用局部归一化不能"
          "降低全局虚警（需要与融合配合），因此该组件放在融合之后。")
     para(doc,
@@ -731,8 +731,8 @@ def build():
          "候选数 K 的扫描表明改进算法提供了一族工作点：K=1 时目标级 F1 达 0.829，与深度基线 RDIAN（0.842）相差 0.013；"
          "K=50 时召回 0.958，与 RDIAN（0.966）相差 0.008。深度对比实验表明 RDIAN 在"
          "检出率–F1 平面上整体更优（F1 0.842、Fa 0.017×10⁻³），代价是 4 万帧标注与 6.6 小时 "
-         "GPU 训练；本文提出的免训练复核模块 TRV 可在不重训网络的条件下把 RDIAN 的目标级 F1 "
-         "提升到 0.863、虚警降低 27%，说明传统响应可以作为深度模型的有效先验约束。")
+         "GPU 训练；本文提出的免训练复核模块 TRV 可在不重训网络的条件下，在 τ=5 时把 RDIAN "
+         "的目标级 F1 提升到 0.863，在 τ=6 时使虚警降低 27%，说明传统响应可以作为深度模型的有效先验约束。")
     heading(doc, "5.2 局限性与未来工作", 2)
     para(doc,
          "当前方法的局限有两方面：浓云背景下云边缘会产生虚警；极弱目标存在漏检（见第 4.8 节）。"
@@ -792,7 +792,7 @@ def build():
         ("基线对比（600 帧快速验证）", "cd classic; python scripts\\eval_improved.py --frames 600"),
         ("全量指标（8,130 帧）", "cd classic; python scripts\\eval_full_mp.py --workers 8 --k 3.0 --topk 50 --alpha 0.6"),
         ("制作 3,000 帧检测视频", "cd classic; python scripts\\make_3000_video.py --frames 3000 --k 3.0 --topk 50 --alpha 0.6 --display-topk 3"),
-        ("工作点扫描（K=1/2/3/5）", "cd classic; python scripts\\eval_full_mp.py --workers 8 --topk 3"),
+        ("工作点扫描（K=1/2/3/5/50）", "cd classic; foreach ($k in 1,2,3,5,50) { python scripts\\eval_full_mp.py --workers 8 --topk $k --out \"results\\topk_sweep\\topk$k\" }"),
         ("消融实验", "cd classic; python scripts\\ablation.py --frames 600"),
         ("基线多进程评估（8,130 帧）", "cd classic; python scripts\\eval_baseline_mp.py --workers 8"),
         ("ROC 阈值扫描（600 帧）", "cd classic; python scripts\\make_roc.py --frames 600 --workers 8"),
