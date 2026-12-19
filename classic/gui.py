@@ -265,7 +265,7 @@ class App:
         if video.exists():
             os.startfile(str(video))
         else:
-            messagebox.showinfo("提示", "视频不存在，请先运行 make_3000_video.py 生成")
+            messagebox.showinfo("提示", "视频不存在，请先运行 make_3000_video.py 制作")
 
 
 def main():

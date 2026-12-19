@@ -189,7 +189,7 @@ alpha=0.5 的 Pd 稍高但虚警增多。不存在 Pd/Fa/F1 同时最优的单�
 
 相关脚本：
 - `shared/scripts/eval_basicirstd_masks.py`：用统一口径评估 BasicIRSTD 输出的预测掩码；
-- `shared/scripts/make_basicirstd_video.py`：基于深度模型预测掩码生成检测视频；
+- `shared/scripts/make_basicirstd_video.py`：基于深度模型预测掩码制作检测视频；
 - `shared/scripts/make_deep_figures.py`：生成训练曲线、方法对比、工作点曲线；
 - `classic/scripts/make_ppt_assets.py`：生成配图（目标尺寸分布、算法流程图、Top-hat/MPCM 原理图、消融图、场景图、失败案例）；
 - `shared/scripts/fusion_experiment.py`：TRV 复核实验（传统响应引导的深度检出过滤）。
@@ -214,7 +214,7 @@ alpha=0.5 的 Pd 稍高但虚警增多。不存在 Pd/Fa/F1 同时最优的单�
 对应工作点 K=3：目标级 Pd 0.923 / F1 0.614）；
 指标评估使用完整候选（最多 50 个），指标以 `classic/results/improved_full/summary.csv` 为准。
 
-重新生成（参数可改）：
+重新制作（参数可改）：
 
 ```powershell
 cd classic; python scripts\make_3000_video.py --frames 3000 --display-topk 3
