@@ -18,7 +18,7 @@ from pathlib import Path
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ROW_HEIGHT_RULE, WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
-from docx.oxml import parse_xml
+from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt, RGBColor
 
@@ -49,6 +49,39 @@ def set_run(run, name=CN_FONT, size=10.5, bold=None, color=None):
         run.font.bold = bold
     if color is not None:
         run.font.color.rgb = color
+
+
+def _clear_table_borders(table):
+    tblPr = table._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for tag in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        el = OxmlElement(f"w:{tag}")
+        el.set(qn("w:val"), "nil")
+        borders.append(el)
+    tblPr.append(borders)
+
+
+def _set_cell_margins(cell, top=0, bottom=0, left=45, right=45):
+    tcPr = cell._tc.get_or_add_tcPr()
+    mar = OxmlElement("w:tcMar")
+    for tag, val in (("top", top), ("bottom", bottom), ("left", left), ("right", right)):
+        el = OxmlElement(f"w:{tag}")
+        el.set(qn("w:w"), str(val))
+        el.set(qn("w:type"), "dxa")
+        mar.append(el)
+    tcPr.append(mar)
+
+
+def _set_cell_bottom_border(cell, sz=10):
+    tcPr = cell._tc.get_or_add_tcPr()
+    borders = OxmlElement("w:tcBorders")
+    bottom = OxmlElement("w:bottom")
+    bottom.set(qn("w:val"), "single")
+    bottom.set(qn("w:sz"), str(sz))
+    bottom.set(qn("w:space"), "0")
+    bottom.set(qn("w:color"), "000000")
+    borders.append(bottom)
+    tcPr.append(borders)
 
 
 def para(doc, text, size=12, bold=False, align=None, first_indent=True, space_after=4):
@@ -222,24 +255,38 @@ def build():
     set_run(r, HEAD_FONT, 36, False, RGBColor(0x1F, 0x1F, 0x1F))
     for _ in range(2):
         doc.add_paragraph()
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_after = Pt(0)
-    p.paragraph_format.line_spacing = 1.2
-    r = p.add_run("题目名称：")
-    set_run(r, CN_FONT, 24, False)
-    r = p.add_run("红外弱小目标检测")
-    set_run(r, CN_FONT, 24, False)
-    r.font.underline = True
-    p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(0)
-    p.paragraph_format.space_after = Pt(0)
-    p.paragraph_format.line_spacing = 1.2
-    r = p.add_run("及其多尺度融合改进算法")
-    set_run(r, CN_FONT, 24, False)
-    r.font.underline = True
-    doc.add_paragraph()
+    # 题目名称（参考格式：冒号后题目带通长下划线，分两行左对齐）
+    tt = doc.add_table(rows=2, cols=2)
+    tt.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tt.autofit = False
+    _clear_table_borders(tt)
+    tt.columns[0].width = Cm(4.6)
+    tt.columns[1].width = Cm(11.4)
+    tt.cell(0, 0).width = Cm(4.6)
+    tt.cell(0, 1).width = Cm(11.4)
+    tt.cell(1, 0).width = Cm(4.6)
+    tt.cell(1, 1).width = Cm(11.4)
+
+    def _fill_title_cell(cell, text, border=False):
+        _set_cell_margins(cell, top=0, bottom=0, left=45, right=45)
+        cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.BOTTOM
+        cp = cell.paragraphs[0]
+        cp.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        cp.paragraph_format.space_before = Pt(0)
+        cp.paragraph_format.space_after = Pt(0)
+        cp.paragraph_format.line_spacing = 1.15
+        rr = cp.add_run(text)
+        set_run(rr, CN_FONT, 24, False)
+        if border:
+            _set_cell_bottom_border(cell, sz=10)
+
+    _fill_title_cell(tt.cell(0, 0), "题目名称：")
+    _fill_title_cell(tt.cell(0, 1), "红外弱小目标检测", border=True)
+    merged = tt.cell(1, 0).merge(tt.cell(1, 1))
+    merged.width = Cm(16.0)
+    _fill_title_cell(merged, "及其多尺度融合改进算法", border=True)
+    for _ in range(2):
+        doc.add_paragraph()
     # 小组信息表（参考样式：组号 / 成员姓名）
     t = doc.add_table(rows=2, cols=2)
     t.style = "Table Grid"
