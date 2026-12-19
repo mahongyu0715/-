@@ -68,7 +68,7 @@ def fig_target_size():
     ax.legend()
     ax.grid(axis='y', alpha=0.3)
     pct = (size < 9).mean() * 100
-    ax.text(0.62, 0.85, '中小于 9×9：%.1f%%' % pct, transform=ax.transAxes,
+    ax.text(0.62, 0.85, '目标 < 9×9：%.1f%%' % pct, transform=ax.transAxes,
             fontsize=12, color=C_RED, bbox=dict(fc='white', ec=C_RED, alpha=0.9))
 
     ax = axes[1]
@@ -96,7 +96,7 @@ def fig_pipeline():
         ('Top-hat\n9×9 结构元', C_RED, 1.85),
         ('双路融合\n逐像素 max', C_ACC, 3.45),
         ('局部归一化\n31×31（CFAR）', C_ACC, 5.05),
-        ('自适应阈值\nμ + 3σ', C_ACC, 6.65),
+        ('自适应阈值\nC > k（k=3.0）', C_ACC, 6.65),
         ('开运算 + 面积筛选\n≤200 px', C_GREEN, 8.25),
         ('自适应候选筛选\n≥0.6×峰值, top-50', C_GREEN, 9.85),
         ('检测结果', C_GRAY, 11.45),
