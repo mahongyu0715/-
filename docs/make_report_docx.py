@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 from docx import Document
-from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ROW_HEIGHT_RULE, WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls, qn
@@ -224,30 +224,53 @@ def build():
         doc.add_paragraph()
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.line_spacing = 1.2
     r = p.add_run("题目名称：")
-    set_run(r, CN_FONT, 18, False)
-    r = p.add_run("红外弱小目标检测及其多尺度融合改进算法")
-    set_run(r, CN_FONT, 18, False)
+    set_run(r, CN_FONT, 24, False)
+    r = p.add_run("红外弱小目标检测")
+    set_run(r, CN_FONT, 24, False)
+    r.font.underline = True
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(0)
+    p.paragraph_format.line_spacing = 1.2
+    r = p.add_run("及其多尺度融合改进算法")
+    set_run(r, CN_FONT, 24, False)
     r.font.underline = True
     doc.add_paragraph()
     # 小组信息表（参考样式：组号 / 成员姓名）
     t = doc.add_table(rows=2, cols=2)
     t.style = "Table Grid"
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = False
+    members = "马宏宇、杨婷、王忠晖、刘卓杰、王思茜、唐锐".split("、")
     info_rows = [
         ("组号", "6"),
-        ("成员姓名", "马宏宇、杨婷、王忠晖、刘卓杰、王思茜、唐锐"),
+        ("成员姓名", ["、".join(members[:3]), "、".join(members[3:])]),
     ]
+    row_heights = [Cm(1.0), Cm(1.6)]
     for i, (k, v) in enumerate(info_rows):
+        t.rows[i].height = row_heights[i]
+        t.rows[i].height_rule = WD_ROW_HEIGHT_RULE.AT_LEAST
         for j, text in enumerate((k, v)):
             c = t.rows[i].cells[j]
             c.text = ""
-            rr = c.paragraphs[0].add_run(text)
-            set_run(rr, CN_FONT, 12)
-            c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+            c.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            lines = text if isinstance(text, list) else [text]
+            for li, line in enumerate(lines):
+                cp = c.paragraphs[0] if li == 0 else c.add_paragraph()
+                rr = cp.add_run(line)
+                set_run(rr, CN_FONT, 16)
+                cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                cp.paragraph_format.space_before = Pt(0)
+                cp.paragraph_format.space_after = Pt(0)
+    t.columns[0].width = Cm(3.6)
+    t.columns[1].width = Cm(12.0)
     for row in t.rows:
-        row.cells[0].width = Cm(3.2)
-        row.cells[1].width = Cm(9.5)
+        row.cells[0].width = Cm(3.6)
+        row.cells[1].width = Cm(12.0)
     for _ in range(4):
         doc.add_paragraph()
     p = doc.add_paragraph()
