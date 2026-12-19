@@ -8,7 +8,7 @@
 
 用法：
     from improved import detect_improved
-    mask = detect_improved(img, k=3.5, win=31, topk=30)
+    mask = detect_improved(img, k=3.0, win=31, topk=50, alpha=0.6)
 """
 from __future__ import annotations
 

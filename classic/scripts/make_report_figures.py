@@ -33,7 +33,7 @@ from metrics import target_level_match  # noqa: E402
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei"]
 plt.rcParams["axes.unicode_minus"] = False
 
-OUT = ROOT / "docs" / "report_figures"
+OUT = ROOT.parent / "docs" / "report_figures"
 DATA = ROOT.parent / "data" / "IRDST_real"
 FINAL = dict(k=3.0, win=31, topk=50, alpha=0.6)
 BEST_FRAME = "00000004.png"

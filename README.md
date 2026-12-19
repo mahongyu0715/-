@@ -49,12 +49,8 @@ ir_small_target/
 ├─ docs/
 │  ├─ 文献调研.md
 │  ├─ 报告大纲.md
-│  ├─ PPT大纲.md
 │  ├─ 改进说明.md        # 相对传统方法的改动/动机/消融
-│  ├─ 课程设计报告_红外弱小目标检测.docx  # 完整报告
-│  ├─ 课程设计答辩_红外弱小目标检测.pptx  # 25 页答辩 PPT
-│  ├─ 答辩讲稿与现场演示手册.docx
-│  ├─ 课程设计项目使用说明.docx
+│  ├─ report_figures/    # 报告插图素材
 │  └─ make_report_docx.py / make_speech_docx.py / make_usage_docx.py
 ├─ data/                # IRDST_real、IRSTD-1K、NUAA-SIRST、NUDT-SIRST（classic 与 deep 共用，不入库）
 ├─ requirements.txt     # 传统方法 + 深度对比 + 出图脚本依赖
@@ -63,7 +59,7 @@ ir_small_target/
 
 ## 环境
 
-- Python 3.13（`D:\sdxx\anaconda3\python.exe`）
+- Python 3.13
 - 传统方法（`classic/`）：OpenCV 5.0、numpy 2.3、imageio-ffmpeg（视频编码）
 - 深度方法（`deep/`）：PyTorch 2.7.1+cu126、torchvision 0.22.1、scikit-image、tqdm
 - 一键安装：`pip install -r requirements.txt`；GPU 版 torch 用
@@ -78,28 +74,26 @@ ir_small_target/
 ## 快速开始
 
 ```powershell
-$py = 'D:\sdxx\anaconda3\python.exe'
-
 # 传统 GUI（改进 V2 / MPCM / Top-hat）
-cd classic; & $py gui.py
+cd classic; python gui.py
 
 # 统一 GUI（4 方法同窗切换：RDIAN + 传统三方法，答辩用）
-cd deep; & $py gui.py
+cd ..\deep; python gui.py
 
 # 基线 vs 改进（600 帧快速对比）
-cd classic; & $py scripts\eval_improved.py --frames 600
+cd ..\classic; python scripts\eval_improved.py --frames 600
 
 # 全量指标（8,130 帧，约 4 分钟）
-cd classic; & $py scripts\eval_full_mp.py --workers 8 --k 3.0 --topk 50 --alpha 0.6
+python scripts\eval_full_mp.py --workers 8 --k 3.0 --topk 50 --alpha 0.6
 
 # 3000 帧检测视频
-cd classic; & $py scripts\make_3000_video.py --frames 3000 --k 3.0 --topk 50 --alpha 0.6
+python scripts\make_3000_video.py --frames 3000 --k 3.0 --topk 50 --alpha 0.6
 
 # 消融实验
-cd classic; & $py scripts\ablation.py --frames 600
+python scripts\ablation.py --frames 600
 
 # 联合实验：TRV 免训练复核（深度检出 × 传统响应）
-cd ..\shared; & $py scripts\fusion_experiment.py --workers 8 --out results\fusion
+cd ..\shared; python scripts\fusion_experiment.py --workers 8 --out results\fusion
 ```
 
 VS Code 里 `Ctrl+Shift+B` 可选任务运行（`.vscode/tasks.json`，16 个任务，路径均已按新结构配好）。
@@ -238,24 +232,22 @@ cd classic; python scripts\make_3000_video.py --frames 3000 --display-topk 5   #
 | 图像分割 | 自动阈值 + 连通域 | classic\results\course_points\05_segmentation.png |
 | 图像特征描述 | 面积/峰值/对比度特征 | classic\results\course_points\06_features.png |
 
-## 报告材料
+## 文档素材与生成脚本
 
-- `docs/课程设计报告_红外弱小目标检测.docx`：完整报告（含深度对比与 TRV 章节）；
-- `docs/课程设计答辩_红外弱小目标检测.pptx`：25 页图文答辩 PPT；
-- `docs/答辩讲稿与现场演示手册.docx`：逐页讲稿 + 演示脚本 + 应急预案（由 `docs/make_speech_docx.py` 生成）；
-- `docs/课程设计项目使用说明.docx`：VS Code 使用、运行步骤、常见问题（由 `docs/make_usage_docx.py` 生成）；
 - `docs/文献调研.md`：传统/深度方法、数据集、指标、参考文献；
 - `docs/报告大纲.md`：报告结构、结果表、消融、分工模板；
-- `docs/PPT大纲.md`：7 分钟汇报节奏、答辩预案；
-- `shared/results/report_figures_deep/`：训练曲线、方法对比、工作点曲线、Pd–F1 权衡图。
+- `docs/改进说明.md`：相对传统方法的改动、动机与消融依据；
+- `docs/report_figures/`：报告插图素材（由 `classic/scripts/make_report_figures.py`、`classic/scripts/make_roc.py` 生成）；
+- `docs/make_report_docx.py`：生成课程设计报告 Word（输出到 `docs/课程设计报告_红外弱小目标检测.docx`）；
+- `docs/make_speech_docx.py`：读取答辩 PPT（`docs/` 或 `../02_PPT/`）与备注，生成《答辩讲稿与现场演示手册》（输出到 `docs/`）；
+- `docs/make_usage_docx.py`：生成《课程设计项目使用说明》（输出到 `docs/`）；
+- `shared/scripts/make_deep_figures.py`：生成训练曲线、方法对比、工作点曲线、Pd–F1 权衡图（输出到 `shared/results/report_figures_deep/`）。
 
 ## 交付说明
 
 - **代码**：`classic/`（算法 + 评测/视频/消融/知识点脚本 + 传统 GUI）+ `deep/`（RDIAN 推理、4 方法统一 GUI、训练/测试脚本）
-  + `shared/`（TRV 复核、深度掩码评估、对比配图）；
-- **文档**：`docs/课程设计报告_红外弱小目标检测.docx`（完整报告）、`docs/课程设计答辩_红外弱小目标检测.pptx`、
-  `docs/答辩讲稿与现场演示手册.docx`、`docs/课程设计项目使用说明.docx`、
-  `docs/文献调研.md`、`docs/报告大纲.md`、`docs/PPT大纲.md`、`docs/改进说明.md`；
+  + `shared/`（TRV 复核、深度掩码评估、对比配图）+ `docs/`（文档素材、报告插图与文档生成脚本）；
+- **交付成品**：`01_报告/`（课程设计报告）、`02_PPT/`（答辩 PPT）、`03_视频/`（改进 V2 与 RDIAN 两段 3000 帧检测视频）；
 - **结果**：`classic/results/improved_full/`（最终指标 + 3000 帧视频）、`classic/results/ablation/`（消融）、
   `classic/results/course_points/`（6 张知识点图）、`classic/results/IRDST_real_test` 等（基线指标），`shared/results/`（深度指标、融合、对比图）；
 - **数据集**：`data/` 共 4.84GB（IRDST_real 4 万+帧、IRSTD-1K、NUAA-SIRST、NUDT-SIRST），

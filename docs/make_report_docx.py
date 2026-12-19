@@ -22,7 +22,7 @@ from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt, RGBColor
 
-ROOT = Path(r"D:\course-design\ir_small_target")
+ROOT = Path(__file__).resolve().parent.parent
 FIG = ROOT / "docs" / "report_figures"
 CP = ROOT / "classic" / "results" / "course_points"
 OUT = ROOT / "docs" / "课程设计报告_红外弱小目标检测.docx"

@@ -155,7 +155,8 @@ def main() -> None:
         a.grid(alpha=0.3)
         a.legend(fontsize=8)
     fig.tight_layout()
-    out_fig = ROOT / "docs" / "report_figures" / "fig8_roc.png"
+    out_fig = ROOT.parent / "docs" / "report_figures" / "fig8_roc.png"
+    out_fig.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_fig, dpi=140, bbox_inches="tight")
     plt.close(fig)
     print("ROC 图已保存:", out_fig)

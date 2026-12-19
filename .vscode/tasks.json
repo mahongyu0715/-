@@ -4,7 +4,7 @@
     {
       "label": "1. 合成数据自检（demo）",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "demo_synthetic.py"
       ],
@@ -20,7 +20,7 @@
     {
       "label": "2. 跑 IRSTD-1K 测试集基线",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\run_basicirstd.py",
         "--dataset-dir",
@@ -38,7 +38,7 @@
     {
       "label": "3. 跑 NUAA-SIRST 测试集基线",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\run_basicirstd.py",
         "--dataset-dir",
@@ -56,7 +56,7 @@
     {
       "label": "4. 跑 NUDT-SIRST 测试集基线",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\run_basicirstd.py",
         "--dataset-dir",
@@ -74,7 +74,7 @@
     {
       "label": "5. 跑 IRDST 基线（test 全量）",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\run_basicirstd.py",
         "--dataset-dir",
@@ -94,7 +94,7 @@
     {
       "label": "6. 改进算法 600 帧对比",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\eval_improved.py",
         "--frames",
@@ -108,7 +108,7 @@
     {
       "label": "7. 改进算法参数扫描",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\_archive\\tune_v2.py",
         "--frames",
@@ -122,7 +122,7 @@
     {
       "label": "8. 检查数据集目录结构",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\inspect_dataset.py",
         "--data",
@@ -136,7 +136,7 @@
     {
       "label": "9. 改进算法全量指标（多进程）",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\eval_full_mp.py",
         "--workers",
@@ -156,7 +156,7 @@
     {
       "label": "10. 消融实验（600 帧）",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\ablation.py",
         "--frames",
@@ -170,7 +170,7 @@
     {
       "label": "11. 制作 3000 帧检测视频",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\make_3000_video.py",
         "--frames",
@@ -190,7 +190,7 @@
     {
       "label": "12. 打开演示 GUI",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "gui.py"
       ],
@@ -202,7 +202,7 @@
     {
       "label": "13. 课程知识点演示图",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\course_points_demo.py"
       ],
@@ -214,7 +214,7 @@
     {
       "label": "14. ROC 阈值扫描（600 帧）",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\make_roc.py",
         "--frames",
@@ -230,7 +230,7 @@
     {
       "label": "15. 基线多进程评估（全量）",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "scripts\\eval_baseline_mp.py",
         "--workers",
@@ -244,7 +244,7 @@
     {
       "label": "16. 统一 GUI（4 方法，答辩用）",
       "type": "shell",
-      "command": "D:\\sdxx\\anaconda3\\python.exe",
+      "command": "python",
       "args": [
         "gui.py"
       ],

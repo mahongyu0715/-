@@ -160,8 +160,8 @@ DEMO_ROWS = [
 ]
 
 PREP_ROWS = [
-    ['环境', '确认项目目录可访问：D:\\course-design\\ir_small_target（深度方法在其中的 deep 子目录）'],
-    ['启动', 'cd D:\\course-design\\ir_small_target\\deep  →  python gui.py'],
+    ['环境', '确认项目目录可访问（深度方法在其中的 deep 子目录）'],
+    ['启动', 'cd deep  →  python gui.py'],
     ['默认状态', '自动加载 datasets/IRDST-real 的 test 序列（8,130 帧）与 RDIAN_40 权重，模型下拉默认 RDIAN'],
     ['视频', '无需外部播放器：GUI 自带"播放视频/暂停视频"切换与"↩ 返回图像"，默认加载检测视频；也可点"选择视频"切换'],
     ['窗口', '窗口最大化；可设置环境变量 IR_GUI_TOPMOST=1 让窗口置顶'],
@@ -224,7 +224,11 @@ CMD_ROWS = [
 
 
 def load_slides():
-    pptx = max((ROOT / 'docs').glob('*.pptx'), key=lambda p: p.stat().st_size)
+    dirs = [ROOT / 'docs', ROOT.parent / '02_PPT']
+    cands = [p for d in dirs if d.is_dir() for p in d.glob('*.pptx')]
+    if not cands:
+        raise FileNotFoundError('未找到答辩 PPT：请将 .pptx 放到 docs/ 或 ../02_PPT/')
+    pptx = max(cands, key=lambda p: p.stat().st_size)
     prs = Presentation(str(pptx))
     out = []
     for i, s in enumerate(prs.slides, 1):
@@ -347,7 +351,7 @@ def main():
     table(doc, ['异常情况', '应对措施'], [
         ['GUI 打不开或报错', '立即切换为播放检测视频，并用 PPT 第 16、18 页截图讲解；不要在台上排查代码'],
         ['RDIAN 权重加载慢/显存不足', '切到"改进 V2（传统）"，纯 CPU 不受影响；或先讲深度结论再看界面'],
-        ['传统方法模块找不到', '确认 D:\\course-design\\ir_small_target\\classic\\src 存在；否则只用 RDIAN 演示'],
+        ['传统方法模块找不到', '确认项目根目录的 classic\\src 存在；否则只用 RDIAN 演示'],
         ['投影分辨率低导致看不清', '窗口最大化，只演示"改进 V2 vs Top-hat"两帧对比'],
         ['时间被压缩', '执行演示流程 B（55 秒），其余用 PPT 截图说明'],
     ], widths=[4.6, 9.8], font_size=9.5, caption='表 4  演示应急预案')

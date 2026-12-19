@@ -28,7 +28,7 @@ from improved import detect_improved, local_normalize  # noqa: E402
 from video import annotate_frame  # noqa: E402
 
 DATA = ROOT.parent / 'data' / 'IRDST_real'
-OUT = ROOT / 'results' / 'report_figures_deep'
+OUT = ROOT.parent / 'shared' / 'results' / 'report_figures_deep'
 OUT.mkdir(parents=True, exist_ok=True)
 
 C_MAIN = '#1F4E79'

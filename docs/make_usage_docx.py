@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 import zipfile
+from pathlib import Path
 
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -12,7 +13,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor, Cm
 
-OUT = r"D:\course-design\ir_small_target\docs\课程设计项目使用说明.docx"
+OUT = str(Path(__file__).resolve().parent / "课程设计项目使用说明.docx")
 
 CN_FONT = "微软雅黑"
 CODE_FONT = "Consolas"
@@ -111,7 +112,7 @@ def build():
         doc.add_paragraph()
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = p.add_run("项目目录：D:\\course-design\\ir_small_target")
+    r = p.add_run("项目目录：ir_small_target")
     set_run_font(r, CN_FONT, 11)
     doc.add_page_break()
 
@@ -136,7 +137,7 @@ def build():
             ["不少于 3000 张图片检测结果（视频）", "完成：3,000 帧检测视频，10 fps", "classic\\results\\improved_full\\detection_3000.mp4"],
             ["完整代码", "完成：src 4 个模块 + scripts 14 个脚本 + deep 深度分支", "classic\\src\\、classic\\scripts\\、deep\\"],
             ["（拓展）深度学习对比", "完成：RDIAN 训练与评估 + TRV 免训练复核（目标级 F1 0.863）", "deep\\、shared\\results\\fusion\\"],
-            ["报告/PPT 材料（课程要求）", "提供了完整报告、答辩 PPT、讲稿手册与三份大纲", "docs\\"],
+            ["报告/PPT 材料（课程要求）", "提供了完整报告、答辩 PPT、讲稿手册与大纲", "交付文件夹 01_报告、02_PPT"],
         ],
         widths=[3.5, 7.0, 4.5],
     )
@@ -180,7 +181,7 @@ def build():
             ["classic\\results\\", "★ 所有实验结果：视频、指标表、对比图", "实验结果"],
             ["deep\\", "★ 深度对比分支：RDIAN 推理、4 方法统一 GUI、训练/测试脚本", "深度分支"],
             ["deep\\gui.py", "★ 统一 GUI：RDIAN + 3 种传统方法同窗切换", "统一界面"],
-            ["docs\\", "★ 报告、PPT、答辩讲稿、使用说明与三份大纲", "文档材料"],
+            ["docs\\", "报告素材（文献调研 / 报告大纲 / 改进说明）、报告插图与文档生成脚本", "文档素材"],
             [".vscode\\tasks.json", "VS Code 一键运行的任务配置（16 个任务）", "任务配置"],
             ["demo_synthetic.py", "不依赖数据集的自检脚本（验证环境）", "环境自检"],
             ["requirements.txt", "依赖说明", "依赖声明"],
@@ -207,12 +208,12 @@ def build():
     )
     add_para(
         doc,
-        "4. docs\\报告大纲.md、docs\\PPT大纲.md、docs\\文献调研.md —— 报告与 PPT 的参考材料。",
+        "4. docs\\报告大纲.md、docs\\文献调研.md、docs\\改进说明.md —— 报告参考材料。",
     )
     add_para(
         doc,
-        "5. docs\\课程设计报告_红外弱小目标检测.docx、docs\\课程设计答辩_红外弱小目标检测.pptx、"
-        "docs\\答辩讲稿与现场演示手册.docx —— 课程设计报告、答辩 PPT 与逐页讲稿。",
+        "5. 交付文件夹 01_报告\\课程设计报告_红外弱小目标检测.docx、02_PPT\\课程设计答辩_红外弱小目标检测.pptx —— "
+        "课程设计报告与答辩 PPT。",
     )
 
     # ===== 四、运行方式 =====
@@ -272,7 +273,7 @@ def build():
 
     doc.add_heading("4.4 命令行方式", level=2)
     add_para(doc, "在 VS Code 底部终端（Ctrl + `）中执行以下命令：")
-    add_code(doc, "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' scripts\\eval_improved.py --frames 600")
+    add_code(doc, "cd classic; python scripts\\eval_improved.py --frames 600")
     add_para(doc, "该命令执行“基线 vs 改进算法 600 帧对比”，其他命令见附录一。")
 
     doc.add_heading("4.5 演示 GUI", level=2)
@@ -355,19 +356,17 @@ def build():
         "误报率降至基线的约 1/13，对应数据见 classic\\results\\ 下的 CSV 文件。",
     )
 
-    # ===== 七、报告与 PPT 材料 =====
-    doc.add_heading("七、报告与 PPT 材料", level=1)
-    add_para(doc, "docs 文件夹中的成品与参考素材如下：")
+    # ===== 七、文档素材与生成脚本 =====
+    doc.add_heading("七、文档素材与生成脚本", level=1)
+    add_para(doc, "docs 文件夹中的参考素材与生成脚本如下：")
     add_table(
         doc,
         ["文件", "内容", "用途"],
         [
-            ["docs\\课程设计报告_红外弱小目标检测.docx", "★ 完整课程设计报告（含深度对比与 TRV 章节）", "课程设计报告"],
-            ["docs\\课程设计答辩_红外弱小目标检测.pptx", "★ 25 页图文答辩 PPT", "答辩放映"],
-            ["docs\\答辩讲稿与现场演示手册.docx", "★ 逐页讲稿、演示脚本、应急预案、问答预案", "讲稿与演示流程"],
             ["docs\\报告大纲.md", "报告的结构、结果表、消融表、分工模板", "报告结构参考"],
-            ["docs\\PPT大纲.md", "7 分钟汇报的 12 页安排、每页讲什么、答辩问题预案", "PPT 结构参考"],
             ["docs\\文献调研.md", "传统与深度方法、数据集、评价指标、参考文献", "“相关工作”素材"],
+            ["docs\\改进说明.md", "改进点、动机与消融依据", "报告“方法”素材"],
+            ["docs\\make_report_docx.py 等", "报告 / 讲稿 / 使用说明生成脚本", "重新生成文档"],
         ],
         widths=[5.2, 7.4, 3.4],
     )
@@ -455,18 +454,18 @@ def build():
 
     # ===== 附录 =====
     doc.add_heading("附录一：命令速查表", level=1)
-    add_para(doc, "以下命令在项目根目录 D:\\course-design\\ir_small_target 的终端里执行（VS Code 默认就在这个目录）；cd classic / cd deep 用于切换工作目录。")
+    add_para(doc, "以下命令在项目根目录的终端里执行；cd classic / cd deep 用于切换工作目录。")
     cmds = [
-        ("演示：基线 vs 改进 600 帧对比", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\eval_improved.py --frames 600"),
-        ("重新算全量指标（test 8,130 帧）", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\eval_full_mp.py --workers 8"),
-        ("重新制作 3000 帧视频", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\make_3000_video.py --frames 3000"),
-        ("消融实验", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\ablation.py --frames 600"),
-        ("参数扫描（已归档）", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\_archive\\tune_v2.py --frames 100"),
-        ("打开传统 GUI（3 方法）", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' gui.py"),
-        ("打开统一 GUI（4 方法，答辩用）", "cd deep; & 'D:\\sdxx\\anaconda3\\python.exe' gui.py"),
-        ("深度模型测试（需 GPU）", "cd deep; & 'D:\\sdxx\\anaconda3\\python.exe' test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar"),
-        ("生成课程知识点演示图", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\course_points_demo.py"),
-        ("合成数据自检", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' demo_synthetic.py"),
+        ("演示：基线 vs 改进 600 帧对比", "cd classic; python scripts\\eval_improved.py --frames 600"),
+        ("重新算全量指标（test 8,130 帧）", "cd classic; python scripts\\eval_full_mp.py --workers 8"),
+        ("重新制作 3000 帧视频", "cd classic; python scripts\\make_3000_video.py --frames 3000"),
+        ("消融实验", "cd classic; python scripts\\ablation.py --frames 600"),
+        ("参数扫描（已归档）", "cd classic; python scripts\\_archive\\tune_v2.py --frames 100"),
+        ("打开传统 GUI（3 方法）", "cd classic; python gui.py"),
+        ("打开统一 GUI（4 方法，答辩用）", "cd deep; python gui.py"),
+        ("深度模型测试（需 GPU）", "cd deep; python test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar"),
+        ("生成课程知识点演示图", "cd classic; python scripts\\course_points_demo.py"),
+        ("合成数据自检", "cd classic; python demo_synthetic.py"),
     ]
     for title, cmd in cmds:
         add_para(doc, title, bold=True, space_after=2)
