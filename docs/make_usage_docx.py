@@ -232,7 +232,7 @@ def build():
     )
     add_para(
         doc,
-        "情况 C：要重新生成 3000 帧视频 / 重新跑全量指标（比如换了参数）—— 运行【任务 11】生成视频（约 6 分钟），"
+        "情况 C：要重新制作 3000 帧视频 / 重新跑全量指标（比如换了参数）—— 运行【任务 11】制作视频（约 6 分钟），"
         "运行【任务 9】重新算全量指标（约 4 分钟）。",
         bold=True,
     )
@@ -258,7 +258,7 @@ def build():
             ["8. 检查数据集目录结构", "检查 IRDST 数据放得对不对", "几秒", "终端打印"],
             ["9. 改进算法全量指标（多进程）", "★ 重新计算改进算法在 test 全量的指标", "约 4 分钟", "classic\\results\\improved_full\\summary.csv"],
             ["10. 消融实验（600 帧）", "★ 证明每个改进点都有用（报告“充分性”评分）", "约 3 分钟", "classic\\results\\ablation\\ablation_metrics.csv"],
-            ["11. 生成 3000 帧检测视频", "★ 重新生成题目要求的视频", "约 6 分钟", "classic\\results\\improved_full\\detection_3000.mp4"],
+            ["11. 制作 3000 帧检测视频", "★ 重新制作题目要求的视频", "约 6 分钟", "classic\\results\\improved_full\\detection_3000.mp4"],
             ["12. 打开演示 GUI（传统）", "传统 3 种方法的图形界面", "几秒", "弹出演示窗口"],
             ["13. 课程知识点演示图", "生成 6 张课程知识点图（灰度/频域/形态学/边缘/分割/特征）", "约 10 秒", "classic\\results\\course_points\\"],
             ["14. ROC 阈值扫描（600 帧）", "复现报告 4.6 节的 Pd-Fa 曲线", "约 10 分钟", "classic\\results\\roc\\"],
@@ -460,7 +460,7 @@ def build():
     cmds = [
         ("演示：基线 vs 改进 600 帧对比", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\eval_improved.py --frames 600"),
         ("重新算全量指标（test 8,130 帧）", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\eval_full_mp.py --workers 8"),
-        ("重新生成 3000 帧视频", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\make_3000_video.py --frames 3000"),
+        ("重新制作 3000 帧视频", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\make_3000_video.py --frames 3000"),
         ("消融实验", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\ablation.py --frames 600"),
         ("参数扫描（已归档）", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' classic\\scripts\\_archive\\tune_v2.py --frames 100"),
         ("打开传统 GUI（3 方法）", "cd classic; & 'D:\\sdxx\\anaconda3\\python.exe' gui.py"),

@@ -385,7 +385,7 @@ def slide_related(prs):
     p2 = tf.add_paragraph()
     r2 = p2.add_run()
     r2.text = ('以传统方法为主线做工程化改进（零训练、CPU 实时、可解释），'
-               '并用 IRDST 原论文的深度模型 RDIAN 做对照实验，客观量化两条路线的差异与代价。')
+               '并用 IRDST 原论文的深度模型 RDIAN 做对照实验，量化两条路线的差异与代价。')
     r2.font.size = Pt(14); r2.font.name = FONT; r2.font.color.rgb = TEXT
     notes(s, '体现调研充分性：两条路线都覆盖，并说明为什么以传统方法为主线。')
 
@@ -617,7 +617,7 @@ def slide_deep_design(prs):
     head(s, '深度学习对比实验：设计与工程适配', 'RDIAN：IRDST 数据集原论文方法（TGRS 2023），参数量仅 0.217M')
     table(s, [
         ['环节', '做法', '说明'],
-        ['目的', '给“传统方法是否够用”提供客观参照', '不只报告自己的方法'],
+        ['目的', '对比传统方法与深度方法', '统一口径评估两条路线'],
         ['模型', 'RDIAN：感受野 + 方向注意力网络', '专为 IRDST 设计，轻量'],
         ['显存适配', 'batch 16 + bf16 混合精度', '4GB 显卡，峰值仅 1.5GB'],
         ['数值稳定', 'fp16 梯度溢出 → 改用 bf16', '避免优化器跳过更新'],
@@ -655,7 +655,7 @@ def slide_deep_result(prs, m):
     picture(s, 'fig_pd_f1_tradeoff.png', Inches(8.05), Inches(1.55), Inches(4.85), Inches(3.5))
     caption(s, 'Pd–F1 权衡：深度方法整体更优', Inches(5.2),
             left=Inches(8.05), width=Inches(4.85), size=11)
-    notes(s, '用统一口径客观说明两条路线差异，避免只夸自己。')
+    notes(s, '用统一口径对比两条路线的差异与代价。')
 
 
 def slide_trv(prs):
@@ -679,7 +679,7 @@ def slide_trv(prs):
         '效果：τ=5 时目标级 F1 0.8415 → 0.8627（+2.1pp），误检 4228 → 3350（−21%）',
         'τ=6 更均衡：F1 +1.9pp 且虚警降低 27%，精度 0.656 → 0.720',
         '对照：并集融合（传统补进 RDIAN）F1 掉到 0.49 —— 方向错了',
-        ('说明传统方法应作“过滤器”而非“补充器”', 1),
+        ('说明传统方法适合作为“过滤器”使用', 1),
     ], left=Inches(6.95), width=Inches(5.9), top=Inches(1.6), height=Inches(5.3),
         size=14, spacing=10)
     notes(s, '本页回答“是否只调用了开源模型”：网络未改，但复核模块是本组提出的，'
@@ -688,7 +688,7 @@ def slide_trv(prs):
 
 def slide_operating(prs):
     s = blank(prs)
-    head(s, '召回–精度工作点分析', '目标级 F1 0.515 不是上限，而是可调工作点之一')
+    head(s, '召回–精度工作点分析', '目标级 F1 0.515 对应可调工作点之一')
     table(s, [
         ['每帧候选数 K', '目标级 Pd', '目标级 F1', '像素 F1', 'Fa×10⁻³'],
         ['1', '0.825', '0.829', '0.597', '0.015'],

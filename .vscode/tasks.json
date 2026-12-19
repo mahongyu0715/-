@@ -168,7 +168,7 @@
       "problemMatcher": []
     },
     {
-      "label": "11. 生成 3000 帧检测视频",
+      "label": "11. 制作 3000 帧检测视频",
       "type": "shell",
       "command": "D:\\sdxx\\anaconda3\\python.exe",
       "args": [
