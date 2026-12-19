@@ -219,7 +219,7 @@ CMD_ROWS = [
     ['统一 GUI（4 种方法，答辩用）', 'cd deep; python gui.py'],
     ['工作点演示 K=1', 'cd deep; python gui.py --model "改进 V2（传统）" --k 1'],
     ['深度全量测试', 'cd deep; python test.py --model_names RDIAN --dataset_names IRDST-real --pth_dirs IRDST-real/RDIAN_40.pth.tar'],
-    ['重新生成报告 / PPT', 'python docs\\make_report_docx.py  /  python docs\\make_ppt.py'],
+    ['重新生成报告', 'python docs\\make_report_docx.py'],
 ]
 
 

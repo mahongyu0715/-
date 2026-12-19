@@ -55,7 +55,7 @@ ir_small_target/
 │  ├─ 课程设计答辩_红外弱小目标检测.pptx  # 25 页答辩 PPT
 │  ├─ 答辩讲稿与现场演示手册.docx
 │  ├─ 课程设计项目使用说明.docx
-│  └─ make_report_docx.py / make_ppt.py / make_speech_docx.py / make_usage_docx.py
+│  └─ make_report_docx.py / make_speech_docx.py / make_usage_docx.py
 ├─ data/                # IRDST_real、IRSTD-1K、NUAA-SIRST、NUDT-SIRST（classic 与 deep 共用，不入库）
 ├─ requirements.txt     # 传统方法 + 深度对比 + 出图脚本依赖
 └─ .vscode/             # 16 个一键任务（传统 15 个 + 统一 GUI 1 个）
@@ -171,7 +171,7 @@ alpha=0.5 的 Pd 稍高但虚警增多。不存在 Pd/Fa/F1 同时最优的单�
 
 ## 深度支线的原创改进：TRV 免训练复核
 
-为回答“是否只是调用了开源模型”，本组在自研的传统响应基础上提出
+本组在自研的传统响应基础上提出
 **TRV（Traditional-Response Verification）复核模块**：对 RDIAN 的每个检出连通域，
 计算改进 V2 归一化响应在该区域内的峰值 s，按阈值 τ 过滤（s ≥ τ 保留），
 **不修改网络、不重新训练、不需要额外标注**。
@@ -197,9 +197,8 @@ alpha=0.5 的 Pd 稍高但虚警增多。不存在 Pd/Fa/F1 同时最优的单�
 - `shared/scripts/eval_basicirstd_masks.py`：用统一口径评估 BasicIRSTD 输出的预测掩码；
 - `shared/scripts/make_basicirstd_video.py`：基于深度模型预测掩码生成检测视频；
 - `shared/scripts/make_deep_figures.py`：生成训练曲线、方法对比、工作点曲线；
-- `classic/scripts/make_ppt_assets.py`：生成答辩配图（目标尺寸分布、算法流程图、Top-hat/MPCM 原理图、消融图、场景图、失败案例）；
-- `shared/scripts/fusion_experiment.py`：TRV 复核实验（传统响应引导的深度检出过滤）；
-- `docs/make_ppt.py`：生成 25 页图文答辩 PPT。
+- `classic/scripts/make_ppt_assets.py`：生成配图（目标尺寸分布、算法流程图、Top-hat/MPCM 原理图、消融图、场景图、失败案例）；
+- `shared/scripts/fusion_experiment.py`：TRV 复核实验（传统响应引导的深度检出过滤）。
 
 
 ## 消融实验（600 帧）
@@ -242,7 +241,7 @@ cd classic; python scripts\make_3000_video.py --frames 3000 --display-topk 5   #
 ## 报告材料
 
 - `docs/课程设计报告_红外弱小目标检测.docx`：完整报告（含深度对比与 TRV 章节）；
-- `docs/课程设计答辩_红外弱小目标检测.pptx`：25 页图文答辩 PPT（由 `docs/make_ppt.py` 生成）；
+- `docs/课程设计答辩_红外弱小目标检测.pptx`：25 页图文答辩 PPT；
 - `docs/答辩讲稿与现场演示手册.docx`：逐页讲稿 + 演示脚本 + 应急预案（由 `docs/make_speech_docx.py` 生成）；
 - `docs/课程设计项目使用说明.docx`：VS Code 使用、运行步骤、常见问题（由 `docs/make_usage_docx.py` 生成）；
 - `docs/文献调研.md`：传统/深度方法、数据集、指标、参考文献；
@@ -260,5 +259,5 @@ cd classic; python scripts\make_3000_video.py --frames 3000 --display-topk 5   #
 - **结果**：`classic/results/improved_full/`（最终指标 + 3000 帧视频）、`classic/results/ablation/`（消融）、
   `classic/results/course_points/`（6 张知识点图）、`classic/results/IRDST_real_test` 等（基线指标），`shared/results/`（深度指标、融合、对比图）；
 - **数据集**：`data/` 共 4.84GB（IRDST_real 4 万+帧、IRSTD-1K、NUAA-SIRST、NUDT-SIRST），
-  未打包进交付 zip，随项目目录一起提交；
+  未随交付代码目录提供，保存在完整项目目录中；
 - **归档**：`classic/scripts/_archive/`、`classic/results/_archive/` 为参数扫描过程记录，不影响复现。
